@@ -251,6 +251,60 @@ tbody tr:last-child td{border-bottom:none}
 .cal .dow{position:sticky;top:calc(var(--cal-h1,60px) + var(--cal-h2,57px) - 24px);z-index:4;background:#FAFAF7}
 .cal-block.stuck .cal-sticky2{box-shadow:none}
 .cal-block .cal .dow{box-shadow:0 1px 0 var(--line)}
+/* 홈: 발행 임박 · 담당 확인 */
+.watch{border-color:color-mix(in srgb, var(--warn) 35%, var(--line))}
+.watch-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.watch-col{padding:12px 18px 16px;min-width:0}
+.watch-col + .watch-col{border-left:1px solid var(--line)}
+.watch-col h4{font-size:13px;font-weight:700;display:flex;align-items:baseline;gap:6px;margin-bottom:10px}
+.watch-col h4 em{font-style:normal;font-size:17px;color:var(--warn)}
+.watch-col h4 em.bad{color:var(--bad)}
+.watch-col h4 em.zero{color:var(--faint)}
+.watch-col h4 small{font-weight:400;font-size:11.5px;color:var(--muted)}
+.w-list{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;scrollbar-width:thin}
+.w-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border-radius:var(--r-sm);background:var(--paper);font-size:12.5px;cursor:pointer}
+.w-row:hover{background:var(--sunk)}
+.w-dd{font-weight:800;font-size:12px;text-align:center;border-radius:4px;padding:2px 0}
+.w-dd.d0{background:var(--bad);color:#fff}.w-dd.d1{background:var(--bad-soft);color:var(--bad)}.w-dd.d2{background:var(--warn-soft);color:var(--warn)}
+.w-main{min-width:0}
+.w-main b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-main small{display:block;color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-owner{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap}
+.w-owner .av{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+.w-assign{padding:4px 6px;border:1px solid color-mix(in srgb, var(--bad) 45%, var(--line));border-radius:5px;font-size:12px;background:var(--bad-soft);color:var(--bad);font-weight:600;max-width:110px}
+.w-empty{font-size:12.5px;color:var(--muted);padding:12px 2px}
+@media (max-width:1000px){ .watch-cols{grid-template-columns:1fr} .watch-col + .watch-col{border-left:none;border-top:1px solid var(--line)} }
+/* 미배정 채널 패널 */
+#v-calendar{max-width:1640px}
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:16px;align-items:start}
+.un-panel{position:sticky;top:0;margin:0;max-height:calc(100vh - 110px);display:flex;flex-direction:column}
+.un-head{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.un-head h3{font-size:14px;font-weight:700;display:flex;align-items:baseline;gap:6px}
+.un-head h3 em{font-style:normal;color:var(--warn);font-size:15px}
+.un-head p{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.un-body{overflow-y:auto;padding:6px 10px 12px;scrollbar-width:thin}
+.un-group{padding:10px 6px;border-bottom:1px solid var(--line)}
+.un-group:last-child{border-bottom:none}
+.un-proj{font-size:12.5px;font-weight:700;line-height:1.35;cursor:pointer}
+.un-proj:hover{color:var(--pine);text-decoration:underline}
+.un-meta{font-size:11px;color:var(--muted);margin:3px 0 7px;line-height:1.45}
+.un-meta b{color:var(--ink);font-weight:600}
+.un-meta .near{color:var(--bad);font-weight:700}
+.un-items{display:flex;flex-direction:column;gap:5px}
+.un-item{display:flex;align-items:center;gap:7px;font-size:12px;padding:6px 8px;border-radius:5px;border:1px solid var(--line);border-left:3px solid var(--line-strong);background:var(--surface)}
+.un-item[draggable="true"]{cursor:grab}
+.un-item[draggable="true"]:hover{border-color:var(--line-strong);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.un-item.dragging{opacity:.4}
+.un-item .grip{color:var(--faint);font-size:11px;letter-spacing:-2px}
+.un-item small{margin-left:auto;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.un-item.p-ig{border-left-color:var(--ch-ig)}.un-item.p-th{border-left-color:var(--ch-th)}.un-item.p-nl{border-left-color:var(--ch-nl)}.un-item.p-bl{border-left-color:var(--ch-bl)}.un-item.p-yt{border-left-color:var(--ch-yt)}
+.un-empty{padding:28px 12px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.6}
+.cell.in-win{background:color-mix(in srgb, var(--ok) 10%, #FFFFFF);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ok) 35%, #FFFFFF)}
+.cell.in-win .n b{color:var(--pine)}
+@media (max-width:1180px){
+  .cal-wrap{grid-template-columns:1fr}
+  .un-panel{position:static;max-height:300px;order:-1}
+}
 /* 캘린더 검색 */
 .cal-search{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
 .cs-box{position:relative;flex:1;min-width:240px;max-width:520px}
@@ -538,11 +592,18 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
       <!-- 오늘 할 일 -->
       <section class="view on" id="v-dashboard">
         <div class="live" id="live"></div>
+        <div class="block watch">
+          <div class="block-head"><h3>발행 임박 · 담당 확인</h3><span class="sub">발행일 D-2부터 담당자와 함께 알려드려요</span>
+            <div class="right"><button class="btn sm" onclick="copyWatchMsg()">슬랙 알림 문구 복사</button></div></div>
+          <div class="watch-cols">
+            <div class="watch-col"><h4>발행 임박 <em id="w-soon-n">0</em><small>D-2 ~ 오늘</small></h4><div id="w-soon"></div></div>
+            <div class="watch-col"><h4>담당 미정 <em id="w-none-n" class="bad">0</em><small>진행 중 요청</small></h4><div id="w-none"></div></div>
+          </div>
+        </div>
         <div class="block">
           <div class="block-head"><h3>최근 접수</h3><div class="right"><button class="btn sm" onclick="go('requests')">전체 보기</button></div></div>
           <div class="tbl-wrap"><table><thead><tr><th>접수</th><th>요청</th><th>카테고리</th><th>오픈</th><th>게재위치</th><th>담당</th><th>상태</th><th>확인 필요</th></tr></thead><tbody id="recent-body"></tbody></table></div>
         </div>
-        <div class="kpis" id="kpis"></div>
         <div class="block">
           <div class="block-head"><h3 id="today-title">오늘 할 일</h3><span class="sub">회신은 접수 다음 영업일까지, 일정이 바뀌면 요청 스레드에 멘션</span></div>
           <div class="today" id="today"></div>
@@ -570,6 +631,7 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
             </div>
           </div>
         </div>
+        <div class="kpis" id="kpis"></div>
       </section>
 
       <!-- 요청 목록 -->
@@ -593,6 +655,7 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 
       <!-- 캘린더 -->
       <section class="view" id="v-calendar">
+       <div class="cal-wrap">
         <div class="block cal-block">
           <div class="block-head cal-sticky1">
             <div class="cal-head">
@@ -627,6 +690,8 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
           <div class="cal" id="cal"></div>
           <div class="cal-list hidden" id="cal-list"></div>
         </div>
+        <aside class="block un-panel" id="un-panel" aria-label="일정 미배정 채널"></aside>
+       </div>
       </section>
 
       <!-- 아카이브 -->
@@ -1168,8 +1233,11 @@ function renderDashboard(){
       <span>오늘 발행 <b>${pubToday.length}</b></span>
       <span>시안 검수 <b>${review.length}</b></span>
       <span>킥오프 필요 <b>${kickoff.length}</b></span>
+      <span>담당 미정 <b class="${noOwnerList().length?'bad':''}">${noOwnerList().length}</b></span>
     </div>
     <div class="stamp"><i></i>${hm} 기준 · 5분마다 갱신</div>`;
+
+  renderWatch();
 
   // ── 2. KPI ──
   const { cur, prev } = monthWindows();
@@ -1280,6 +1348,102 @@ function bindLaneScroll(){
     ul.addEventListener('scroll', update, { passive:true });
     requestAnimationFrame(update);
   });
+}
+
+// ══ 발행 임박(D-2 ~ 오늘) · 담당 미정 ══
+const WATCH_DAYS = 2;
+function soonList(){
+  const t = today(), end = ymd(addDays(new Date(), WATCH_DAYS));
+  return planItems((r,x)=>!r.legacy && x.state==='planned' && x.date>=t && x.date<=end)
+    .sort((a,b)=>(a.x.date+(a.x.time||'99')).localeCompare(b.x.date+(b.x.time||'99')));
+}
+// 담당이 비어 있는 것: 진행 중 요청의 게재위치(날짜 유무 상관없이) + 게재 일정이 아직 없는 요청 자체 + 허브에서 만든 자체 콘텐츠
+function noOwnerList(){
+  const out = [];
+  ALL.filter(r=>!r.legacy && isOpen(r)).forEach(r=>{
+    if(!r.plan.length){ if(!r.owner) out.push({ r, x:null, i:null }); return; }
+    r.plan.forEach((x,i)=>{ if(x.state==='planned' && !x.owner && !r.owner) out.push({ r, x, i }); });
+  });
+  OWN.filter(o=>!o.notion && !o.owner && o.plan[0].state==='planned').forEach(o=>out.push({ r:o, x:o.plan[0], i:0 }));
+  return out.sort((a,b)=>((a.x&&a.x.date)||a.r.promoStart||'9').localeCompare((b.x&&b.x.date)||b.r.promoStart||'9'));
+}
+function ownerTag(name){
+  if(!name) return '';
+  const first = String(name).split(/[,+]/)[0].trim();
+  return `<span class="w-owner"><span class="av" style="background:${ownerColor(first)}">${esc(first.length>=3?first.slice(1,2):first.slice(0,1))}</span>@${esc(first)}</span>`;
+}
+function assignSelect(r, i){
+  if(!canEdit() || r.notion) return `<span class="flag bad">담당 미정</span>`;
+  return `<select class="w-assign" onclick="event.stopPropagation()" onchange="assignOwner('${esc(r.id)}', ${i===null?'null':i}, this.value)" aria-label="담당 지정">
+    <option value="">담당 지정</option>${MEMBERS.map(m=>`<option>${esc(m)}</option>`).join('')}</select>`;
+}
+function renderWatch(){
+  const t = today(), soon = soonList(), none = noOwnerList();
+  const ddOf = d => diffDays(t, d);
+  const set = (id, n) => { const el = document.getElementById(id); el.textContent = n; el.classList.toggle('zero', !n); };
+  set('w-soon-n', soon.length); set('w-none-n', none.length);
+  document.getElementById('w-soon').innerHTML = soon.length ? `<div class="w-list">${soon.map(({r,x,i})=>{
+    const n = ddOf(x.date), who = x.owner || r.owner;
+    return `<div class="w-row" onclick="openPanel('${esc(r.id)}')">
+      <span class="w-dd d${n}">${n===0?'D-Day':'D-'+n}</span>
+      <span class="w-main"><b>${esc(r.project)}</b><small>${short(x.date)}${x.time?' '+x.time:''} · ${esc(x.p)}${r.own?` · ${r.notion?'노션':'자체'}`:` · ${esc(r.team)}`}</small></span>
+      ${who ? ownerTag(who) : assignSelect(r, i)}
+    </div>`; }).join('')}</div>` : `<div class="w-empty">앞으로 이틀 안에 발행할 일정이 없어요.</div>`;
+  document.getElementById('w-none').innerHTML = none.length ? `<div class="w-list">${none.map(({r,x,i})=>`
+    <div class="w-row" onclick="openPanel('${esc(r.id)}')">
+      <span class="w-dd ${x&&x.date&&ddOf(x.date)<=WATCH_DAYS?'d1':'d2'}">${x&&x.date ? (ddOf(x.date)<0?'지남':ddOf(x.date)===0?'D-Day':'D-'+ddOf(x.date)) : '미정'}</span>
+      <span class="w-main"><b>${esc(r.project)}</b><small>${x ? `${x.date?short(x.date)+' · ':''}${esc(x.p)}` : '게재 일정 전 · 요청 담당'}${r.own?'':` · ${esc(r.team)}`}</small></span>
+      ${assignSelect(r, i)}
+    </div>`).join('')}</div>` : `<div class="w-empty">모든 진행 중 요청에 담당자가 있어요.</div>`;
+}
+// 홈에서 바로 담당 지정 (요청: 대표 담당자가 없으면 대표 담당자로, 게재위치 담당이 비어 있으면 그 칸에)
+async function assignOwner(id, i, name){
+  if(!name) return;
+  if(String(id).startsWith('OWN-')){
+    const o = OWN.find(x=>x.id===id); if(!o) return;
+    const before = ownSnapshot(o);
+    try{
+      const j = await ownApi('updateOwn', { id, fields:{ owner:name }, expect:o.updatedAt });
+      Object.assign(o, fromOwn({ id, ...before, owner:name, updatedAt:j.updatedAt }));
+      pushUndo(`${o.project} 담당 ${name}`, ()=>restoreOwn(id, before));
+      toast(`${o.project} 담당을 ${name} 님으로 지정했어요.`); render();
+    }catch(e){ toast(e.conflict ? '다른 사람이 먼저 수정했어요. 새로고침 후 다시 시도해 주세요.' : '지정하지 못했어요: ' + e.message, 5000); render(); }
+    return;
+  }
+  const r = ALL.find(x=>x.id===id); if(!r) return;
+  const before = reqSnapshot(r);
+  const fields = {};
+  if(!r.owner){ r.owner = name; fields.owner = name; }
+  if(i!==null && r.plan[i] && !r.plan[i].owner){ r.plan[i].owner = name; }
+  r.plan.forEach(x=>{ if(!x.owner) x.owner = r.owner; });
+  if(r.plan.length) fields.plan = JSON.stringify(r.plan.map(PLAN_KEYS));
+  try{
+    const j = await save(id, fields, { expect:r.updatedAt });
+    if(j && j.updatedAt) r.updatedAt = j.updatedAt;
+    pushUndo(`${r.project} 담당 ${name}`, ()=>restoreRequest(id, before));
+    toast(`${r.project} 담당을 ${name} 님으로 지정했어요.`);
+  }catch(e){
+    Object.assign(r, JSON.parse(JSON.stringify(before)));
+    toast(e.conflict ? '다른 사람이 먼저 수정했어요. 새로고침 후 다시 시도해 주세요.' : '지정하지 못했어요: ' + e.message, 5000);
+  }
+  render();
+}
+// 슬랙에 붙여넣을 알림 (담당자별 @태그)
+function copyWatchMsg(){
+  const t = today(), soon = soonList(), none = noOwnerList();
+  const L = [`*${short(t)} 발행 임박 알림 (D-${WATCH_DAYS}까지)*`];
+  if(!soon.length) L.push('• 앞으로 이틀 안에 발행할 일정이 없어요.');
+  soon.forEach(({r,x})=>{
+    const n = diffDays(t, x.date), who = String(x.owner || r.owner || '').split(/[,+]/)[0].trim();
+    L.push(`• ${n===0?'D-Day':'D-'+n}  ${short(x.date)}${x.time?' '+x.time:''} ${x.p} · ${r.project}  ${who?'@'+who:'담당 미정'}`);
+  });
+  if(none.length){
+    L.push('', `*담당 지정 필요 ${none.length}건*`);
+    none.slice(0,10).forEach(({r,x})=>L.push(`• ${r.project}${x?` · ${x.p}${x.date?' '+short(x.date):''}`:''}`));
+    if(none.length>10) L.push(`외 ${none.length-10}건은 허브에서 확인해 주세요.`);
+  }
+  L.push('', `허브: ${location.origin}${location.pathname}`);
+  copyText(L.join('\n'), '슬랙 알림 문구를 복사했어요.');
 }
 
 // 자동으로 뽑는 이번 주 특이사항
@@ -1495,6 +1659,7 @@ function renderCalendar(){
   items.forEach(it=>{ (byDay[it.x.date] = byDay[it.x.date] || []).push(it); });
   Object.values(byDay).forEach(l=>l.sort((a,b)=>(a.x.time||'99').localeCompare(b.x.time||'99')));
   if(calMode==='list') renderCalList(byDay); else renderCalGrid(byDay);
+  renderUnassigned();
 }
 
 function renderCalGrid(byDay){
@@ -1529,27 +1694,117 @@ function renderCalGrid(byDay){
 }
 
 // ── 드래그로 발행일 바꾸기 ──
+let calDrag = null;    // { kind:'move'|'un', id, i, p }
+// 드래그하는 요청의 발행 기간(D~D+5) 칸을 옅게 표시
+function showWindow(id){
+  const r = ALL.find(x=>x.id===id);
+  if(!r || !r.promoStart) return;
+  const end = windowEnd(r);
+  document.querySelectorAll('#cal .cell[data-date]').forEach(c=>{ const d = c.dataset.date; c.classList.toggle('in-win', d >= r.promoStart && d <= end); });
+}
+function clearDragMarks(){ document.querySelectorAll('#cal .drop-ok,#cal .in-win').forEach(c=>c.classList.remove('drop-ok','in-win')); }
 function bindCalDrag(){
   const cal = document.getElementById('cal');
-  let dragging = null;
   cal.querySelectorAll('.ev[draggable="true"]').forEach(ev=>{
     ev.addEventListener('dragstart', e=>{
-      dragging = { id:ev.dataset.id, i:+ev.dataset.i };
+      calDrag = { kind:'move', id:ev.dataset.id, i:+ev.dataset.i };
       e.dataTransfer.effectAllowed = 'move';
       e.dataTransfer.setData('text/plain', ev.dataset.id);
-      requestAnimationFrame(()=>ev.classList.add('dragging'));
+      requestAnimationFrame(()=>{ ev.classList.add('dragging'); showWindow(ev.dataset.id); });
     });
-    ev.addEventListener('dragend', ()=>{ ev.classList.remove('dragging'); cal.querySelectorAll('.drop-ok').forEach(c=>c.classList.remove('drop-ok')); });
+    ev.addEventListener('dragend', ()=>{ ev.classList.remove('dragging'); clearDragMarks(); calDrag = null; });
   });
   cal.querySelectorAll('.cell[data-date]').forEach(cell=>{
-    cell.addEventListener('dragover', e=>{ if(!dragging) return; e.preventDefault(); cell.classList.add('drop-ok'); });
+    cell.addEventListener('dragover', e=>{ if(!calDrag) return; e.preventDefault(); cell.classList.add('drop-ok'); });
     cell.addEventListener('dragleave', ()=>cell.classList.remove('drop-ok'));
     cell.addEventListener('drop', e=>{
       e.preventDefault(); cell.classList.remove('drop-ok');
-      if(dragging) moveSchedule(dragging.id, dragging.i, cell.dataset.date);
-      dragging = null;
+      const d = calDrag; calDrag = null; clearDragMarks();
+      if(!d) return;
+      if(d.kind === 'un') assignSchedule(d.id, d.i, d.p, cell.dataset.date);
+      else moveSchedule(d.id, d.i, cell.dataset.date);
     });
   });
+}
+
+// ── 일정 미배정 채널 ──
+// 진행 중인 요청 중 날짜가 비어 있는 게재위치 (게재 일정이 아직 없으면 희망 게재위치 전체)
+function unassignedList(){
+  const owner = val('c-owner'), place = val('c-place'), cat = val('c-cat'), req = val('c-req'), q = calQuery();
+  const grp = CH_GROUPS.find(g=>g.cls===calGroup);
+  const catOf = r => String(r.category||'').replace(/\s*[·・]\s*/g,'·').trim();
+  const out = [];
+  ALL.filter(r=>!r.legacy && isOpen(r)).forEach(r=>{
+    const items = r.plan.length
+      ? r.plan.map((x,i)=>({ p:x.p, i, owner:x.owner||r.owner, skip:x.state==='skip', date:x.date }))
+      : r.requested.map(p=>({ p, i:null, owner:r.owner, skip:false, date:'' }));
+    items.filter(x=>!x.skip && !x.date).forEach(x=>{
+      if(place && x.p!==place) return;
+      if(grp && !grp.places.includes(x.p)) return;
+      if(owner && !String(x.owner||'').includes(owner)) return;
+      if(cat && catOf(r)!==cat) return;
+      if(req && r.requester!==req) return;
+      if(!matchQuery(r, { p:x.p, owner:x.owner }, q)) return;
+      out.push({ r, ...x });
+    });
+  });
+  return out;
+}
+function renderUnassigned(){
+  const box = document.getElementById('un-panel'); if(!box) return;
+  const list = unassignedList();
+  const groups = [];
+  list.forEach(it=>{ let g = groups.find(x=>x.r===it.r); if(!g) groups.push(g = { r:it.r, items:[] }); g.items.push(it); });
+  groups.sort((a,b)=>(a.r.promoStart||'9').localeCompare(b.r.promoStart||'9'));
+  const drag = canEdit() && calMode==='grid';
+  const t = today();
+  box.innerHTML = `<div class="un-head"><h3>일정 미배정 <em>${list.length}</em></h3>
+    <p>${drag ? '채널을 캘린더 날짜로 끌어다 놓으면 발행일이 잡혀요. 끄는 동안 발행 기간(D~D+5)이 초록색으로 표시돼요.' : canEdit() ? '캘린더 보기에서 끌어다 놓을 수 있어요.' : '아직 발행일이 정해지지 않은 채널이에요.'}</p></div>
+    <div class="un-body">${groups.length ? groups.map(({r,items})=>{
+      const n = r.promoStart ? diffDays(t, r.promoStart) : null;
+      const dd = n===null ? '' : n>0 ? `D-${n}` : n===0 ? 'D-Day' : `D+${-n}`;
+      return `<div class="un-group">
+        <div class="un-proj" onclick="openPanel('${esc(r.id)}')" title="요청 상세 열기">${hl(r.project)}</div>
+        <div class="un-meta">${esc(r.team)} ${esc(r.requester)}${r.promoStart?` · 오픈 <b class="${n!==null&&n<=2?'near':''}">${short(r.promoStart)} ${dd}</b><br>발행 기간 ${short(r.promoStart)} ~ ${short(windowEnd(r))}`:''}</div>
+        <div class="un-items">${items.map(it=>`<div class="un-item ${pClass(it.p)}" ${drag?`draggable="true" data-id="${esc(r.id)}" data-i="${it.i===null?'':it.i}" data-p="${esc(it.p)}"`:''} title="${esc(it.p)}${it.owner?' · 담당 '+esc(it.owner):''}">
+          ${drag?'<span class="grip" aria-hidden="true">⋮⋮</span>':''}${esc(it.p)}<small>${SEPARATE_REPLY.includes(it.p)?'별도 회신':esc(it.owner||'담당 미정')}</small></div>`).join('')}</div>
+      </div>`;
+    }).join('') : `<div class="un-empty">${calFiltered() ? '조건에 맞는 미배정 채널이 없어요.' : '진행 중인 요청의 채널에<br>모두 발행일이 잡혀 있어요.'}</div>`}</div>`;
+  if(!drag) return;
+  box.querySelectorAll('.un-item[draggable="true"]').forEach(el=>{
+    el.addEventListener('dragstart', e=>{
+      calDrag = { kind:'un', id:el.dataset.id, i: el.dataset.i==='' ? null : +el.dataset.i, p:el.dataset.p };
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', el.dataset.p);
+      requestAnimationFrame(()=>{ el.classList.add('dragging'); showWindow(el.dataset.id); });
+    });
+    el.addEventListener('dragend', ()=>{ el.classList.remove('dragging'); clearDragMarks(); calDrag = null; });
+  });
+}
+// 미배정 채널을 날짜에 놓았을 때
+async function assignSchedule(id, i, p, date){
+  const r = ALL.find(x=>x.id===id); if(!r) return;
+  const before = reqSnapshot(r);
+  if(!r.plan.length){
+    r.plan = r.requested.map(pp=>({ p:pp, date:'', time:'', count:1, owner:r.owner||'', global:false, state:'planned', slot:'', note:'' }));
+  }
+  const idx = i!==null && r.plan[i] && !r.plan[i].date ? i : r.plan.findIndex(x=>x.p===p && !x.date && x.state!=='skip');
+  if(idx < 0) return;
+  r.plan[idx].date = date;
+  renderCalendar();
+  try{
+    const j = await save(id, { plan: JSON.stringify(r.plan.map(PLAN_KEYS)) }, { expect:r.updatedAt });
+    if(j && j.updatedAt) r.updatedAt = j.updatedAt;
+    pushUndo(`${r.project} ${p} ${short(date)} 배정`, ()=>restoreRequest(id, before));
+    const outWin = !inWindow(r, date);
+    lastMoveMsg = `@${r.requester} 님, [${r.project}] ${p} 발행일을 ${short(date)}로 잡았어요.`;
+    toast(`${esc(r.project)} · ${esc(p)} ${short(date)}로 배정했어요.${outWin?' <span class="warn">발행 기간(D~D+5) 밖이에요.</span>':''} 시간은 상세창에서 정해 주세요. <button onclick="copyText(lastMoveMsg,'안내 메시지를 복사했어요')">안내 메시지 복사</button>`, 8000, true);
+    if(view==='dashboard') render();
+  }catch(e){
+    r.plan = JSON.parse(JSON.stringify(before.plan));
+    renderCalendar();
+    toast(e.conflict ? '다른 사람이 먼저 수정한 요청이라 배정하지 않았어요. 새로고침 후 다시 시도해 주세요.' : '배정하지 못했어요: ' + e.message, 5000);
+  }
 }
 async function moveSchedule(id, i, newDate){
   const isOwn = String(id).startsWith('OWN-');
