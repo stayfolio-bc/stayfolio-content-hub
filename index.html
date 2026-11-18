@@ -305,6 +305,16 @@ tbody tr:last-child td{border-bottom:none}
   .cal-wrap{grid-template-columns:1fr}
   .un-panel{position:static;max-height:300px;order:-1}
 }
+/* 다중 선택 드롭다운 */
+.ms{position:relative}
+.btn.sm.ms-btn{gap:6px;padding-right:26px;white-space:nowrap;background-repeat:no-repeat;background-position:right 9px center;background-size:10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E")}
+.ms-btn.on{border-color:var(--pine);color:var(--pine);font-weight:700;background-color:var(--pine-soft)}
+.ms-pop{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px}
+.ms-pop label{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:5px;font-size:13px;cursor:pointer}
+.ms-pop label:hover{background:var(--paper)}
+.ms-pop label i{width:4px;height:14px;border-radius:2px}
+.ms-pop input{width:15px;height:15px;accent-color:var(--pine)}
+.ms-foot{display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);margin-top:4px;padding:6px 2px 2px}
 /* 캘린더 검색 */
 .cal-search{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
 .cs-box{position:relative;flex:1;min-width:240px;max-width:520px}
@@ -427,6 +437,14 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .plan .pname select{display:block;width:100%;margin-top:4px}
 .plan input.out{border-color:var(--warn);background:var(--warn-soft)}
 .plan tr.skip td:not(:first-child):not(:last-child) input,.plan tr.skip td:not(:first-child):not(:last-child) select:not(.state){opacity:.35}
+.plan select.state{font-weight:700;border-radius:20px;padding:6px 26px 6px 12px;-webkit-appearance:none;appearance:none;background-repeat:no-repeat;background-position:right 10px center;background-size:10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E")}
+.plan select.state.st-planned{background-color:var(--info-soft);color:var(--info);border-color:color-mix(in srgb, var(--info) 40%, #FFFFFF)}
+.plan select.state.st-published{background-color:var(--ok);color:#fff;border-color:var(--ok);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E")}
+.plan select.state.st-skip{background-color:var(--sunk);color:var(--muted);border-color:var(--line-strong)}
+.plan select.state:disabled{opacity:1}
+/* 발행완료된 게재위치는 줄 왼쪽에 초록 표시 */
+.plan tr.row-published > td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+.plan tr.row-published + tr.link-row > td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
 .plan .auto-tag{display:block;font-size:10.5px;color:var(--ok);margin-top:3px;text-align:center}
 .plan tr.link-row td{padding-top:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .plan tbody tr:not(.link-row) td{border-bottom:none}
@@ -672,7 +690,10 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
                 <button data-m="list" role="tab">리스트</button>
               </div>
               <select id="c-owner" class="btn sm"><option value="">담당 전체</option></select>
-              <select id="c-place" class="btn sm"><option value="">게재위치 전체</option></select>
+              <div class="ms" id="c-place-ms">
+                <button type="button" class="btn sm ms-btn" id="c-place-btn" aria-haspopup="true" aria-expanded="false">게재위치 전체</button>
+                <div class="ms-pop hidden" id="c-place-pop" role="menu"></div>
+              </div>
               <select id="c-cat" class="btn sm"><option value="">카테고리 전체</option></select>
               <select id="c-req" class="btn sm"><option value="">요청자 전체</option></select>
             </div>
@@ -1501,7 +1522,7 @@ function fillFilters(){
   fill('f-owner', MEMBERS, true);
   fill('f-place', PLACEMENTS, true);
   fill('c-owner', MEMBERS, true);
-  fill('c-place', PLACEMENTS, true);
+  renderPlaceMs();
   // 카테고리: 워크플로 선택지 + 실제 들어온 값, 자체 콘텐츠·이전 양식
   const catNorm = c => String(c||'').replace(/\s*[·・]\s*/g,'·').trim();
   const cats = [...new Set([...CATEGORIES, ...ALL.map(r=>catNorm(r.category))].filter(Boolean))].filter(c=>c!=='이전 양식');
@@ -1571,12 +1592,12 @@ let calMode = (()=>{ try{ return localStorage.getItem('hub_cal_mode') || 'grid';
 let calGroup = '';   // 범례에서 고른 채널 그룹
 
 function calItems(){
-  const owner = val('c-owner'), place = val('c-place'), cat = val('c-cat'), req = val('c-req');
+  const owner = val('c-owner'), cat = val('c-cat'), req = val('c-req');
   const grp = CH_GROUPS.find(g=>g.cls===calGroup);
   const catOf = r => String(r.category||'').replace(/\s*[·・]\s*/g,'·').trim();
   return planItems((r,x)=>x.state!=='skip'
     && (!owner || String(x.owner).includes(owner) || (!x.owner && r.owner.includes(owner)))
-    && (!place || x.p===place)
+    && (!calPlaces.size || calPlaces.has(x.p))
     && (!cat || catOf(r)===cat)
     && (!req || r.requester===req)
     && (!grp || grp.places.includes(x.p))
@@ -1621,8 +1642,26 @@ function hl(text){
   const words = [...new Set(q.split(/\s+/).filter(Boolean))].map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
   return words.length ? t.replace(new RegExp(`(${words.join('|')})`,'gi'), '<mark class="hl">$1</mark>') : t;
 }
-function calFiltered(){ return !!(calGroup || calQuery() || ['c-owner','c-place','c-cat','c-req'].some(id=>val(id))); }
-function resetCalFilters(){ calGroup = ''; ['c-owner','c-place','c-cat','c-req','c-q'].forEach(id=>document.getElementById(id).value=''); renderCalendar(); }
+function calFiltered(){ return !!(calGroup || calQuery() || calPlaces.size || ['c-owner','c-cat','c-req'].some(id=>val(id))); }
+function resetCalFilters(){ calGroup = ''; calPlaces.clear(); renderPlaceMs(); ['c-owner','c-cat','c-req','c-q'].forEach(id=>document.getElementById(id).value=''); renderCalendar(); }
+// ── 게재위치 다중 선택 ──
+const calPlaces = new Set();
+function renderPlaceMs(){
+  const btn = document.getElementById('c-place-btn'), pop = document.getElementById('c-place-pop');
+  if(!btn) return;
+  const sel = PLACEMENTS.filter(p=>calPlaces.has(p));
+  btn.textContent = !sel.length ? '게재위치 전체' : sel.length===1 ? sel[0] : `${sel[0]} 외 ${sel.length-1}`;
+  btn.classList.toggle('on', !!sel.length);
+  btn.title = sel.length ? sel.join(', ') : '게재위치를 여러 개 고를 수 있어요';
+  const color = p => (CH_GROUPS.find(g=>g.places.includes(p))||{color:'#A3A199'}).color;
+  pop.innerHTML = PLACEMENTS.map(p=>`<label><input type="checkbox" value="${esc(p)}" ${calPlaces.has(p)?'checked':''}><i style="background:${color(p)}"></i>${esc(p)}</label>`).join('') +
+    `<div class="ms-foot"><button type="button" class="btn ghost sm" data-act="clear">전체 해제</button><button type="button" class="btn sm" data-act="close">닫기</button></div>`;
+}
+function togglePlacePop(open){
+  const pop = document.getElementById('c-place-pop'), btn = document.getElementById('c-place-btn');
+  const show = open===undefined ? pop.classList.contains('hidden') : open;
+  pop.classList.toggle('hidden', !show); btn.setAttribute('aria-expanded', show);
+}
 function toggleCalGroup(cls){ calGroup = calGroup===cls ? '' : cls; renderCalendar(); }
 function toggleCalOwner(m){ const sel = document.getElementById('c-owner'); sel.value = sel.value===m ? '' : m; renderCalendar(); }
 function setCalMode(m){
@@ -1730,7 +1769,7 @@ function bindCalDrag(){
 // ── 일정 미배정 채널 ──
 // 진행 중인 요청 중 날짜가 비어 있는 게재위치 (게재 일정이 아직 없으면 희망 게재위치 전체)
 function unassignedList(){
-  const owner = val('c-owner'), place = val('c-place'), cat = val('c-cat'), req = val('c-req'), q = calQuery();
+  const owner = val('c-owner'), cat = val('c-cat'), req = val('c-req'), q = calQuery();
   const grp = CH_GROUPS.find(g=>g.cls===calGroup);
   const catOf = r => String(r.category||'').replace(/\s*[·・]\s*/g,'·').trim();
   const out = [];
@@ -1739,7 +1778,7 @@ function unassignedList(){
       ? r.plan.map((x,i)=>({ p:x.p, i, owner:x.owner||r.owner, skip:x.state==='skip', date:x.date }))
       : r.requested.map(p=>({ p, i:null, owner:r.owner, skip:false, date:'' }));
     items.filter(x=>!x.skip && !x.date).forEach(x=>{
-      if(place && x.p!==place) return;
+      if(calPlaces.size && !calPlaces.has(x.p)) return;
       if(grp && !grp.places.includes(x.p)) return;
       if(owner && !String(x.owner||'').includes(owner)) return;
       if(cat && catOf(r)!==cat) return;
@@ -2311,20 +2350,20 @@ function renderPlanRows(){
   document.getElementById('plan-body').innerHTML = draftPlan.map((x,i)=>{
     const sep = SEPARATE_REPLY.includes(x.p);
     const out = x.date && !inWindow(r, x.date) && x.state!=='skip';
-    return `<tr class="${x.state==='skip'?'skip':''}">
+    return `<tr class="${x.state==='skip'?'skip':''} ${x.state==='published'?'row-published':''}">
       <td><div class="pname">${esc(x.p)}${sep?'<small>발행일 별도 회신</small>':''}</div></td>
       <td><input type="date" data-i="${i}" data-k="date" value="${esc(x.date)}" class="${out?'out':''}" title="${out?'발행 기간(D~D+5) 밖이에요':''}"></td>
       <td><input type="time" data-i="${i}" data-k="time" value="${esc(x.time)}" style="min-width:86px"></td>
       <td><input type="number" min="1" data-i="${i}" data-k="count" value="${esc(x.count||1)}" style="width:52px"></td>
       <td><select data-i="${i}" data-k="owner">${memberOpts(x.owner)}</select></td>
       <td style="text-align:center"><input type="checkbox" data-i="${i}" data-k="global" ${x.global?'checked':''} style="width:auto" aria-label="글로벌 버전"></td>
-      <td><select class="state" data-i="${i}" data-k="state">${ITEM_STATE.map(s=>`<option value="${s.key}" ${s.key===x.state?'selected':''}>${s.label}</option>`).join('')}</select>${x.auto?'<small class="auto-tag" title="발행 시각이 지나 자동으로 발행완료 처리됐어요">자동 처리</small>':''}</td>
+      <td><select class="state st-${x.state}" data-i="${i}" data-k="state" aria-label="${esc(x.p)} 상태">${ITEM_STATE.map(s=>`<option value="${s.key}" ${s.key===x.state?'selected':''}>${({planned:'○ 예정',published:'✓ 발행완료',skip:'– 미진행'})[s.key]}</option>`).join('')}</select>${x.auto?'<small class="auto-tag" title="발행 시각이 지나 자동으로 발행완료 처리됐어요">자동 처리</small>':''}</td>
       <td><button class="x" onclick="removePlan(${i})" aria-label="${esc(x.p)} 삭제">×</button></td>
     </tr>
     <tr class="link-row ${x.state==='skip'?'skip':''}">
       <td class="lk-label">배포 링크</td>
       <td colspan="6"><div class="lk">
-        <input type="url" data-i="${i}" data-k="url" value="${esc(x.url||'')}" placeholder="발행한 ${esc(x.p)} 게시물 링크를 붙여넣어 주세요" aria-label="${esc(x.p)} 배포 링크">
+        <input type="text" data-i="${i}" data-k="url" value="${esc(x.url||'')}" placeholder="발행한 ${esc(x.p)} 게시물 링크 (또는 콘텐츠 메모)" aria-label="${esc(x.p)} 배포 링크">
         ${x.url && isUrl(x.url) ? `<a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">열기 ↗</a>` : ''}
       </div></td>
       <td></td>
@@ -2524,7 +2563,22 @@ document.getElementById('status-seg').addEventListener('click', e=>{
 });
 ['f-cat','f-team','f-owner','f-place','f-sort'].forEach(id=>document.getElementById(id).addEventListener('change', renderRequests));
 document.getElementById('f-q').addEventListener('input', renderRequests);
-['c-owner','c-place','c-cat','c-req'].forEach(id=>document.getElementById(id).addEventListener('change', renderCalendar));
+['c-owner','c-cat','c-req'].forEach(id=>document.getElementById(id).addEventListener('change', renderCalendar));
+document.getElementById('c-place-btn').addEventListener('click', e=>{ e.stopPropagation(); togglePlacePop(); });
+document.getElementById('c-place-pop').addEventListener('click', e=>{
+  e.stopPropagation();
+  const act = e.target.closest('[data-act]');
+  if(act){ if(act.dataset.act==='clear'){ calPlaces.clear(); renderPlaceMs(); renderCalendar(); } else togglePlacePop(false); return; }
+});
+document.getElementById('c-place-pop').addEventListener('change', e=>{
+  const cb = e.target; if(cb.type!=='checkbox') return;
+  if(cb.checked) calPlaces.add(cb.value); else calPlaces.delete(cb.value);
+  const btn = document.getElementById('c-place-btn'); const sel = PLACEMENTS.filter(p=>calPlaces.has(p));
+  btn.textContent = !sel.length ? '게재위치 전체' : sel.length===1 ? sel[0] : `${sel[0]} 외 ${sel.length-1}`;
+  btn.classList.toggle('on', !!sel.length);
+  renderCalendar();
+});
+document.addEventListener('click', ()=>{ const pop = document.getElementById('c-place-pop'); if(pop && !pop.classList.contains('hidden')) togglePlacePop(false); });
 let csTimer;
 document.getElementById('c-q').addEventListener('input', ()=>{ clearTimeout(csTimer); csTimer = setTimeout(renderCalendar, 120); });
 document.getElementById('c-q').addEventListener('keydown', e=>{ if(e.key==='Escape' && e.target.value){ e.stopPropagation(); e.target.value=''; renderCalendar(); } });
