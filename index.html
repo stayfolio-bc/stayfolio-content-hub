@@ -374,10 +374,38 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .overlay.on{display:block}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--surface);z-index:60;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease}
 .panel.on{transform:none}
+.panel.resizing{transition:none;user-select:none}
+.p-resize{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+.p-resize::after{content:"";position:absolute;left:4px;top:50%;width:3px;height:44px;margin-top:-22px;border-radius:3px;background:var(--line-strong);opacity:0;transition:opacity .15s}
+.p-resize:hover::after,.panel.resizing .p-resize::after,.p-resize:focus-visible::after{opacity:1;background:var(--pine)}
+.panel.full .p-resize{display:none}
+/* 게재위치별 일정: 필터 */
+.pf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.pf .pf-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:20px;background:var(--surface);font-size:12px;color:var(--ink);cursor:pointer}
+.pf .pf-chip i{width:8px;height:8px;border-radius:50%}
+.pf .pf-chip small{color:var(--muted);font-size:11px}
+.pf .pf-chip:hover{border-color:var(--line-strong)}
+.pf .pf-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pf .pf-chip.on small{color:rgba(255,255,255,.75)}
+.pf .pf-sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+.pf .pf-info{margin-left:auto;font-size:11.5px;color:var(--muted)}
+/* 게재위치별 일정: 합계 */
+.ps{margin-top:14px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.ps table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ps th{background:#FAFAF7;font-weight:600;color:var(--muted);font-size:11.5px;padding:7px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.ps th:first-child,.ps td:first-child{text-align:left}
+.ps td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;cursor:pointer}
+.ps tbody tr:hover td{background:var(--paper)}
+.ps tbody tr.on td{background:var(--pine-soft)}
+.ps td .ch{display:inline-flex;align-items:center;gap:6px}
+.ps td .ch i{width:8px;height:8px;border-radius:50%}
+.ps td.zero{color:var(--faint)}
+.ps td.pub{color:var(--ok);font-weight:600}
+.ps tfoot td{font-weight:700;background:#FAFAF7;border-bottom:none;cursor:default}
 @media (prefers-reduced-motion:reduce){.panel{transition:none}}
 .p-head{padding:18px 22px 14px;border-bottom:1px solid var(--line)}
 /* 전체화면: 패널을 화면 가득 펼치고 내용은 가운데 1080px 폭으로 */
-.panel.full{width:100%}
+.panel.full{width:100%!important}
 .panel.full .p-head,.panel.full .p-body,.panel.full .p-foot{padding-left:max(22px,calc((100% - 1080px)/2));padding-right:max(22px,calc((100% - 1080px)/2))}
 .panel.full .form{grid-template-columns:repeat(3,minmax(0,1fr))}
 .panel.full .kv{grid-template-columns:140px 1fr}
@@ -740,6 +768,7 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 <!-- 상세 패널 -->
 <div class="overlay" id="overlay" onclick="closePanel()"></div>
 <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-title">
+  <div class="p-resize" id="p-resize" role="separator" aria-orientation="vertical" aria-label="상세창 폭 조절" title="끌어서 폭 조절 · 두 번 누르면 기본 폭" tabindex="0"></div>
   <div class="p-head">
     <div class="row"><h3 id="p-title"></h3><div class="p-tools"><button class="btn ghost sm" id="p-expand" onclick="toggleFull()" aria-pressed="false">⤢ 전체화면</button><button class="btn ghost sm" onclick="closePanel()" aria-label="닫기">✕</button></div></div>
     <div class="meta" id="p-meta"></div>
@@ -2160,6 +2189,7 @@ function openPanel(id){
   current = r;
   baseVersion = r.updatedAt || '';
   draftPlan._for = null;
+  planFilter = { p:'', st:'' };
   const url = new URL(location); url.searchParams.set('req', id); history.replaceState(null,'',url);
 
   document.getElementById('p-title').textContent = r.project || '(프로젝트명 없음)';
@@ -2201,6 +2231,41 @@ function toggleFull(){
   try{ localStorage.setItem('hub_panel_full', on ? '1' : ''); }catch(e){}
   applyFull(on);
 }
+// 상세창 폭: 왼쪽 가장자리를 끌어서 조절, 브라우저에 기억 (두 번 누르면 기본 폭)
+const PANEL_MIN = 560, PANEL_DEFAULT = 760;
+function panelMax(){ return Math.max(PANEL_MIN, window.innerWidth - 40); }
+function applyPanelWidth(w){
+  const panel = document.getElementById('panel');
+  if(!w || window.innerWidth <= 760){ panel.style.width = ''; return; }
+  panel.style.width = Math.min(Math.max(w, PANEL_MIN), panelMax()) + 'px';
+}
+function savedPanelWidth(){ try{ return +localStorage.getItem('hub_panel_w') || 0; }catch(e){ return 0; } }
+(function bindPanelResize(){
+  const handle = document.getElementById('p-resize'), panel = document.getElementById('panel');
+  if(!handle) return;
+  let dragging = false;
+  handle.addEventListener('pointerdown', e=>{
+    if(panel.classList.contains('full') || window.innerWidth <= 760) return;
+    dragging = true; handle.setPointerCapture(e.pointerId); panel.classList.add('resizing'); e.preventDefault();
+  });
+  handle.addEventListener('pointermove', e=>{ if(dragging) applyPanelWidth(window.innerWidth - e.clientX); });
+  const end = ()=>{
+    if(!dragging) return; dragging = false; panel.classList.remove('resizing');
+    try{ localStorage.setItem('hub_panel_w', parseInt(panel.style.width)||''); }catch(e){}
+    if(typeof layoutTimeline==='function') requestAnimationFrame(layoutTimeline);
+  };
+  handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+  handle.addEventListener('dblclick', ()=>{ try{ localStorage.removeItem('hub_panel_w'); }catch(e){} applyPanelWidth(0); if(typeof layoutTimeline==='function') requestAnimationFrame(layoutTimeline); });
+  handle.addEventListener('keydown', e=>{   // 키보드: ← 넓게, → 좁게
+    if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+    e.preventDefault();
+    const cur = panel.getBoundingClientRect().width;
+    applyPanelWidth(cur + (e.key==='ArrowLeft' ? 40 : -40));
+    try{ localStorage.setItem('hub_panel_w', parseInt(panel.style.width)||''); }catch(err){}
+  });
+  window.addEventListener('resize', ()=>applyPanelWidth(savedPanelWidth()));
+  applyPanelWidth(savedPanelWidth());
+})();
 function closePanel(){
   document.getElementById('overlay').classList.remove('on');
   document.getElementById('panel').classList.remove('on');
@@ -2328,8 +2393,10 @@ function v2Body(r){
   </div>
   <div class="sec">
     <h4>게재위치별 일정 <span class="hint">발행 기간 ${short(r.promoStart)} ~ ${short(windowEnd(r))} · 발행 시각이 지나면 자동으로 발행완료</span></h4>
+    <div class="pf" id="plan-filter"></div>
     <div class="tbl-wrap"><table class="plan"><thead><tr><th>게재위치</th><th>일자</th><th>시간</th><th>건수</th><th>담당</th><th>EN/JP</th><th>상태</th><th></th></tr></thead><tbody id="plan-body"></tbody></table></div>
     <div class="add-row"><select id="add-p">${PLACEMENTS.map(p=>`<option>${p}</option>`).join('')}</select><button class="btn sm" onclick="addPlan()">게재위치 추가</button></div>
+    <div class="ps" id="plan-sum"></div>
   </div>
   <div class="sec">
     <h4>메모</h4>
@@ -2338,6 +2405,7 @@ function v2Body(r){
 }
 
 let draftPlan = [];
+let planFilter = { p:'', st:'' };   // 게재위치별 일정 표 필터 (상세창을 열 때마다 초기화)
 let saving = false;
 let baseVersion = '';   // 상세창을 열었을 때의 '최종 수정' 값
 function renderPlanRows(){
@@ -2347,7 +2415,9 @@ function renderPlanRows(){
     draftPlan._for = r.id;
   }
   const memberOpts = cur => `<option value="">—</option>` + MEMBERS.map(m=>`<option ${m===cur?'selected':''}>${esc(m)}</option>`).join('') + (cur && !MEMBERS.includes(cur) ? `<option selected>${esc(cur)}</option>` : '');
+  const show = x => (!planFilter.p || x.p===planFilter.p) && (!planFilter.st || x.state===planFilter.st);
   document.getElementById('plan-body').innerHTML = draftPlan.map((x,i)=>{
+    if(!show(x)) return '';
     const sep = SEPARATE_REPLY.includes(x.p);
     const out = x.date && !inWindow(r, x.date) && x.state!=='skip';
     return `<tr class="${x.state==='skip'?'skip':''} ${x.state==='published'?'row-published':''}">
@@ -2368,8 +2438,52 @@ function renderPlanRows(){
       </div></td>
       <td></td>
     </tr>`;
-  }).join('') || `<tr><td colspan="8" class="empty">게재위치를 추가해 주세요.</td></tr>`;
+  }).join('') || `<tr><td colspan="8" class="empty">${draftPlan.length ? '조건에 맞는 게재위치가 없어요. <button class="btn sm" onclick="setPlanFilter(\'\',\'\')">필터 해제</button>' : '게재위치를 추가해 주세요.'}</td></tr>`;
   if(!canEdit()) document.querySelectorAll('#plan-body input,#plan-body select').forEach(el=>{ el.disabled = true; });
+  renderPlanFilter();
+  renderPlanSum();
+}
+const planColor = p => (CH_GROUPS.find(g=>g.places.includes(p))||{color:'#A3A199'}).color;
+// 표 위: 게재위치·상태 필터 (게재위치가 많을 때만 의미가 있어 2종 이상일 때 표시)
+function renderPlanFilter(){
+  const box = document.getElementById('plan-filter'); if(!box) return;
+  const places = PLACEMENTS.filter(p=>draftPlan.some(x=>x.p===p)).concat([...new Set(draftPlan.map(x=>x.p))].filter(p=>!PLACEMENTS.includes(p)));
+  if(draftPlan.length < 4){ box.innerHTML = ''; return; }
+  const cnt = f => draftPlan.filter(f).length;
+  const shown = draftPlan.filter(x=>(!planFilter.p || x.p===planFilter.p) && (!planFilter.st || x.state===planFilter.st)).length;
+  const chip = (on, label, n, act, dot) => `<button type="button" class="pf-chip ${on?'on':''}" onclick="${act}">${dot?`<i style="background:${dot}"></i>`:''}${label}<small>${n}</small></button>`;
+  box.innerHTML =
+    chip(!planFilter.p, '전체', draftPlan.length, "setPlanFilter('', null)") +
+    places.map(p=>chip(planFilter.p===p, esc(p), cnt(x=>x.p===p), `setPlanFilter('${esc(p)}', null)`, planColor(p))).join('') +
+    '<span class="pf-sep"></span>' +
+    [['', '상태 전체'], ['planned','예정'], ['published','발행완료'], ['skip','미진행']]
+      .map(([k,l])=>chip(planFilter.st===k, l, k?cnt(x=>x.state===k):draftPlan.length, `setPlanFilter(null, '${k}')`)).join('') +
+    `<span class="pf-info">${shown===draftPlan.length ? `${draftPlan.length}개` : `${draftPlan.length}개 중 ${shown}개 표시`}</span>`;
+}
+function setPlanFilter(p, st){
+  if(p!==null) planFilter.p = planFilter.p===p && p ? '' : p;
+  if(st!==null) planFilter.st = st;
+  renderPlanRows();
+}
+// 표 아래: 게재위치별 콘텐츠 수와 총합 (건수 기준, 미진행은 따로)
+function renderPlanSum(){
+  const box = document.getElementById('plan-sum'); if(!box) return;
+  if(!draftPlan.length){ box.innerHTML = ''; return; }
+  const places = PLACEMENTS.filter(p=>draftPlan.some(x=>x.p===p)).concat([...new Set(draftPlan.map(x=>x.p))].filter(p=>!PLACEMENTS.includes(p)));
+  const n = x => Math.max(1, +x.count||1);
+  const rows = places.map(p=>{
+    const items = draftPlan.filter(x=>x.p===p);
+    const pub = items.filter(x=>x.state==='published').reduce((a,x)=>a+n(x),0);
+    const plan = items.filter(x=>x.state==='planned').reduce((a,x)=>a+n(x),0);
+    const skip = items.filter(x=>x.state==='skip').reduce((a,x)=>a+n(x),0);
+    return { p, pub, plan, skip, total:pub+plan };
+  });
+  const T = rows.reduce((a,r)=>({ pub:a.pub+r.pub, plan:a.plan+r.plan, skip:a.skip+r.skip, total:a.total+r.total }), { pub:0, plan:0, skip:0, total:0 });
+  const td = (v, cls='') => `<td class="${v?cls:'zero'}">${v}</td>`;
+  box.innerHTML = `<table><thead><tr><th>게재위치별 콘텐츠</th><th>발행완료</th><th>예정</th><th>합계</th><th>미진행</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr class="${planFilter.p===r.p?'on':''}" onclick="setPlanFilter('${esc(r.p)}', null)" title="${esc(r.p)}만 보기">
+      <td><span class="ch"><i style="background:${planColor(r.p)}"></i>${esc(r.p)}</span></td>${td(r.pub,'pub')}${td(r.plan)}<td><b>${r.total}</b></td>${td(r.skip)}</tr>`).join('')}</tbody>
+    <tfoot><tr><td>총합</td><td>${T.pub}</td><td>${T.plan}</td><td>${T.total}</td><td>${T.skip}</td></tr></tfoot></table>`;
 }
 function bindPanel(){
   document.getElementById('plan-body').onchange = e=>{
