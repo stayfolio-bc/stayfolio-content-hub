@@ -710,7 +710,7 @@ body{background:var(--paper)}
 .side-foot .btn.ghost:hover{background:rgba(255,255,255,.06);color:#fff}
 #me{color:#fff;font-weight:600}
 /* 상단 바 */
-.top{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 30px}
+.top{position:relative;z-index:40;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 30px}
 .top h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
 /* 버튼 */
 .btn{border-radius:9px;border-color:var(--line);font-weight:600}
@@ -2269,6 +2269,7 @@ function notiWhen(at){
   return days===0 ? `오늘 ${t}` : days===1 ? `어제 ${t}` : short(String(at).slice(0,10));
 }
 function notiItem(x){
+  const self = normName(x.from) === normName(me);
   const from = x.from || '누군가', col = ownerColor(from), ini = from.length>=3 ? from.slice(1,2) : from.slice(0,1);
   const badge = { assign:['✓','#2563EB'], mention:['@','#8B5CF6'], change:['↻','#F59E0B'] }[x.type] || ['•','#94A3B8'];
   const ttl = `「${esc(x.title||'(제목 없음)')}」`;
@@ -2282,7 +2283,7 @@ function notiItem(x){
     meta = esc(x.text||'').replace(/→ (.+)$/, '→ <b>$1</b>');
   } else {
     pill = '<span class="pill p-mt">언급</span>';
-    t = `<em>${esc(from)}</em>님이 <em>${ttl}</em> 메모에서 회원님을 언급했어요`;
+    t = self ? `<em>${ttl}</em> 메모에 나를 태그해 뒀어요` : `<em>${esc(from)}</em>님이 <em>${ttl}</em> 메모에서 회원님을 언급했어요`;
     meta = '';
   }
   const quote = x.type==='mention' && x.text ? `<div class="q">${esc(x.text).replace(new RegExp('@'+esc(me).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'), m=>`<span class="mt">${m}</span>`)}</div>` : '';
