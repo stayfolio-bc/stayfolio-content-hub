@@ -527,6 +527,49 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .guide .wide{grid-column:1/-1}
 .guide table td{cursor:default}
 
+/* 알림 */
+.bell-wrap{position:relative}
+.bell{position:relative;width:36px;height:32px;border:1px solid var(--line);background:var(--surface);border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer}
+.bell:hover{background:var(--sunk)}
+.bell svg{width:18px;height:18px}
+.bell .cnt{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#EF4444;color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.bell .cnt.hidden{display:none}
+.nt-drop{position:absolute;top:42px;right:0;width:420px;max-width:calc(100vw - 24px);background:#fff;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(15,30,61,.18);z-index:80;overflow:hidden}
+.nt-drop.hidden{display:none}
+.nt-drop .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.nt-drop .hd b{font-size:15px}
+.nt-drop .lnk{border:none;background:none;color:#2563EB;font-size:12px;cursor:pointer;padding:2px 4px;border-radius:4px}
+.nt-drop .lnk:hover{background:#E8EFFE}
+.nt-scroll{max-height:min(560px,70vh);overflow:auto;padding:0 8px 8px}
+.nt-drop .sec{font-size:11.5px;color:var(--faint);padding:10px 10px 4px;font-weight:600}
+.nt-empty{font-size:12.5px;color:var(--muted);text-align:center;padding:28px 16px 30px;line-height:1.7}
+.nt-item{display:flex;gap:11px;width:100%;text-align:left;border:none;background:none;padding:11px 10px;border-radius:11px;align-items:flex-start;cursor:pointer;font:inherit}
+.nt-item:hover{background:#F5F8FF}
+.nt-item.new{background:#F5F8FF}
+.nt-item.new:hover{background:#EBF1FF}
+.nt-item:not(.new) .t{color:#475569}
+.nt-av{width:32px;height:32px;border-radius:50%;color:#fff;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.nt-av b{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#fff}
+.nt-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.nt-body .t{font-size:13px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.nt-body .t em{font-style:normal;font-weight:700}
+.nt-body .m{font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nt-body .m b{color:var(--ink)}
+.nt-body .m .w{color:var(--faint)}
+.nt-body .q{margin-top:6px;font-size:12px;background:#fff;border:1px solid var(--line);border-left:3px solid #8B5CF6;border-radius:8px;padding:6px 9px;color:#334155;line-height:1.5}
+.nt-body .q .mt{background:#EDE9FE;color:#6D28D9;border-radius:4px;padding:0 3px;font-weight:600}
+.nt-drop .pill{font-size:10.5px;padding:1px 6px;border-radius:5px;font-weight:600}
+.p-as{background:#E8EFFE;color:#2563EB}.p-mt{background:#EDE9FE;color:#7C3AED}.p-ch{background:#FEF3C7;color:#B45309}
+.nt-dot{width:8px;height:8px;border-radius:50%;background:#2563EB;margin-top:6px;flex-shrink:0}
+/* @ 언급 */
+.mt-chip{background:#EDE9FE;color:#6D28D9;border-radius:5px;padding:0 4px;font-weight:600;white-space:nowrap}
+.mention-pop{position:fixed;z-index:300;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(15,30,61,.16);width:220px;padding:6px}
+.mention-pop .mp-h{font-size:11px;color:var(--faint);padding:4px 8px 6px}
+.mention-pop button{display:flex;width:100%;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;font-size:13px;border:none;background:none;cursor:pointer;text-align:left}
+.mention-pop button.on,.mention-pop button:hover{background:#E8EFFE}
+.mention-pop button small{color:var(--faint);font-size:11px;margin-left:auto}
+.mention-pop .a{width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rte-area a{cursor:pointer}
 /* 메모 서식 편집기 */
 .rte{border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;transition:border-color .15s, box-shadow .15s}
 .rte:focus-within{border-color:#2563EB;box-shadow:0 0 0 3px #E8EFFE}
@@ -786,6 +829,13 @@ tbody tr:hover td{background:#F8FAFD}
       <button class="btn ghost sm menu-btn" onclick="document.getElementById('side').classList.toggle('open')" aria-label="메뉴">☰</button>
       <h2 id="view-title">홈</h2>
       <span class="sync" id="sync-label"></span>
+      <div class="bell-wrap editor-only">
+        <button type="button" class="bell" id="bell-btn" onclick="toggleNotis()" aria-label="알림" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="cnt hidden" id="bell-cnt"></span>
+        </button>
+        <div class="nt-drop hidden" id="nt-drop" role="dialog" aria-label="알림"></div>
+      </div>
       <button class="btn sm editor-only" id="undo-btn" onclick="undoLast()" disabled title="되돌릴 작업이 없어요">↶ 되돌리기</button>
       <button class="btn sm" onclick="load(false,true)">새로고침</button>
     </header>
@@ -1282,6 +1332,7 @@ async function load(silent, fresh){
     applyData(j);
     lastLoad = Date.now();
     setConn('ok');
+    loadNotis();
     document.getElementById('sync-label').textContent = '동기화 ' + new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
     const q = new URLSearchParams(location.search).get('req');
     if(q && !current) openPanel(q);
@@ -2188,8 +2239,94 @@ document.addEventListener('keydown', e=>{
   undoLast();
 });
 
+// ── 알림 (담당 지정 · 메모 언급 · 내 담당 일정 변경) ──
+// 저장할 때 Code.gs가 '알림' 탭에 기록하고, 여기서는 종 아이콘 숫자로만 조용히 알려 줌
+let NOTIS = [];
+async function notiApi(action, extra){
+  const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({ action, user:me, ...(extra||{}) }) });
+  const j = await res.json();
+  if(j.ok === false) throw new Error(j.error);
+  return j;
+}
+async function loadNotis(){
+  if(!me || !canEdit()) return;
+  try{ const j = await notiApi('notis'); NOTIS = j.items || []; renderBell(); }catch(e){ console.warn('알림을 불러오지 못했어요', e); }
+}
+function renderBell(){
+  const n = NOTIS.filter(x=>!x.read).length, c = document.getElementById('bell-cnt');
+  if(!c) return;
+  c.textContent = n > 99 ? '99+' : n; c.classList.toggle('hidden', !n);
+  document.getElementById('bell-btn').setAttribute('aria-label', n ? `알림 ${n}건 안 읽음` : '알림');
+  if(!document.getElementById('nt-drop').classList.contains('hidden')) renderNotiDrop();
+}
+function notiWhen(at){
+  const d = parseDate(String(at).slice(0,10)); if(!d) return '';
+  const t = String(at).slice(11,16), mins = Math.round((Date.now() - new Date(String(at).replace(' ','T')+'+09:00').getTime())/60000);
+  if(mins < 1) return '방금';
+  if(mins < 60) return `${mins}분 전`;
+  if(mins < 60*6) return `${Math.floor(mins/60)}시간 전`;
+  const days = diffDays(String(at).slice(0,10), today());
+  return days===0 ? `오늘 ${t}` : days===1 ? `어제 ${t}` : short(String(at).slice(0,10));
+}
+function notiItem(x){
+  const from = x.from || '누군가', col = ownerColor(from), ini = from.length>=3 ? from.slice(1,2) : from.slice(0,1);
+  const badge = { assign:['✓','#2563EB'], mention:['@','#8B5CF6'], change:['↻','#F59E0B'] }[x.type] || ['•','#94A3B8'];
+  const ttl = `「${esc(x.title||'(제목 없음)')}」`;
+  let t, pill, meta = esc(x.text||'');
+  if(x.type==='assign'){
+    pill = '<span class="pill p-as">담당 지정</span>';
+    t = x.p==='대표 담당' ? `<em>${esc(from)}</em>님이 <em>${ttl}</em> 대표 담당으로 지정했어요` : `<em>${esc(from)}</em>님이 <em>${ttl} ${esc(x.p)}</em> 담당으로 지정했어요`;
+  } else if(x.type==='change'){
+    pill = '<span class="pill p-ch">일정 변경</span>';
+    t = `<em>${esc(from)}</em>님이 내 담당 <em>${ttl} ${esc(x.p)}</em> 발행일을 바꿨어요`;
+    meta = esc(x.text||'').replace(/→ (.+)$/, '→ <b>$1</b>');
+  } else {
+    pill = '<span class="pill p-mt">언급</span>';
+    t = `<em>${esc(from)}</em>님이 <em>${ttl}</em> 메모에서 회원님을 언급했어요`;
+    meta = '';
+  }
+  const quote = x.type==='mention' && x.text ? `<div class="q">${esc(x.text).replace(new RegExp('@'+esc(me).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'), m=>`<span class="mt">${m}</span>`)}</div>` : '';
+  return `<button type="button" class="nt-item ${x.read?'':'new'}" onclick="openNoti('${esc(x.id)}')">
+    <span class="nt-av" style="background:${col}">${esc(ini)}<b style="background:${badge[1]}">${badge[0]}</b></span>
+    <span class="nt-body"><span class="t">${t}</span>${quote}<span class="m">${pill}${meta?`<span>${meta}</span>`:''}<span class="w">${notiWhen(x.at)}</span></span></span>
+    ${x.read?'':'<span class="nt-dot" aria-label="안 읽음"></span>'}</button>`;
+}
+function renderNotiDrop(){
+  const box = document.getElementById('nt-drop');
+  const unread = NOTIS.filter(x=>!x.read), read = NOTIS.filter(x=>x.read).slice(0, 20);
+  box.innerHTML = `<div class="hd"><b>알림</b>${unread.length?'<button type="button" class="lnk" onclick="readAllNotis()">모두 읽음으로 표시</button>':''}</div>
+    <div class="nt-scroll">${unread.length ? `<div class="sec">새 알림 ${unread.length}</div>${unread.map(notiItem).join('')}` : ''}
+    ${read.length ? `<div class="sec">지난 알림</div>${read.map(notiItem).join('')}` : ''}
+    ${!NOTIS.length ? '<div class="nt-empty">아직 알림이 없어요.<br>누군가 나를 담당으로 지정하거나 메모에서 @로 부르면 여기에 모여요.</div>' : ''}</div>`;
+}
+function toggleNotis(open){
+  const box = document.getElementById('nt-drop'), btn = document.getElementById('bell-btn');
+  const show = open===undefined ? box.classList.contains('hidden') : open;
+  if(show){ renderNotiDrop(); loadNotis(); }
+  box.classList.toggle('hidden', !show); btn.setAttribute('aria-expanded', show);
+}
+document.addEventListener('click', e=>{
+  const box = document.getElementById('nt-drop');
+  if(box && !box.classList.contains('hidden') && !e.target.closest('.bell-wrap')) toggleNotis(false);
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ const box = document.getElementById('nt-drop'); if(box && !box.classList.contains('hidden')) toggleNotis(false); } });
+async function markRead(ids, all){
+  NOTIS.forEach(x=>{ if(all || ids.includes(x.id)) x.read = true; });
+  renderBell();
+  try{ await notiApi('readNotis', all ? { all:true } : { ids }); }catch(e){ console.warn(e); }
+}
+function readAllNotis(){ markRead([], true); }
+function openNoti(id){
+  const x = NOTIS.find(n=>n.id===id); if(!x) return;
+  if(!x.read) markRead([id]);
+  toggleNotis(false);
+  const exists = String(x.ref).startsWith('OWN-') ? OWN.some(o=>o.id===x.ref) : ALL.some(r=>r.id===x.ref);
+  if(exists) openPanel(x.ref); else toast('삭제됐거나 찾을 수 없는 항목이에요.');
+}
+
 // ── 메모 서식 편집기 ──
 // 메모는 HTML로 저장. 예전 일반 텍스트 메모는 줄바꿈을 살려서 보여 줌
+const RTE_PLACEHOLDER_TIP = '@로 팀원을 부르면 알림이 가요';
 const RTE_COLORS = [['기본',''],['빨강','#DC2626'],['주황','#EA580C'],['초록','#16A34A'],['파랑','#2563EB'],['보라','#7C3AED'],['회색','#64748B']];
 const RTE_MARKS  = [['없음',''],['노랑','#FEF08A'],['초록','#BBF7D0'],['파랑','#BFDBFE'],['분홍','#FBCFE8'],['회색','#E2E8F0']];
 const RTE_SIZES  = [['작게','2'],['보통','3'],['크게','4'],['제목','5']];
@@ -2208,7 +2345,16 @@ function sanitizeMemo(html){
   const FONT_SIZE = { '1':'x-small','2':'small','3':'medium','4':'large','5':'x-large','6':'xx-large','7':'xx-large' };
   const walk = (node, out) => {
     node.childNodes.forEach(n=>{
-      if(n.nodeType===3){ out.appendChild(document.createTextNode(n.nodeValue)); return; }
+      if(n.nodeType===3){
+        // 링크 안이 아닌 글자 속 주소(https://…)는 눌러서 열 수 있게 링크로
+        const t = n.nodeValue, inA = out.closest ? out.closest('a') : null;
+        if(inA || !/https?:\/\//i.test(t)){ out.appendChild(document.createTextNode(t)); return; }
+        t.split(/(https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)\]])/gi).forEach((part, k)=>{
+          if(k % 2){ const a = document.createElement('a'); a.href = part; a.target = '_blank'; a.rel = 'noopener'; a.textContent = part; out.appendChild(a); }
+          else if(part) out.appendChild(document.createTextNode(part));
+        });
+        return;
+      }
       if(n.nodeType!==1) return;
       const tag = OK[n.tagName];
       if(!tag){ walk(n, out); return; }             // 모르는 태그는 글자만 남김
@@ -2227,6 +2373,7 @@ function sanitizeMemo(html){
       if(n.tagName==='FONT'){ if(n.getAttribute('color')) add('color', n.getAttribute('color')); if(FONT_SIZE[n.getAttribute('size')]) add('font-size', FONT_SIZE[n.getAttribute('size')]); }
       if(/^H[1-4]$/.test(n.tagName)) st.push('font-weight:700','font-size:large');
       if(st.length && tag!=='br') el.setAttribute('style', st.join(';'));
+      if(tag==='span' && n.classList && n.classList.contains('mt-chip')) el.className = 'mt-chip';
       if(tag==='a'){
         const href = n.getAttribute('href')||'';
         if(/^https?:\/\//i.test(href)){ el.setAttribute('href', href); el.setAttribute('target','_blank'); el.setAttribute('rel','noopener'); }
@@ -2243,7 +2390,7 @@ function rteHtml(id, value, placeholder, readonly){
   const pop = (cmd, list, label) => `<div class="rte-pop hidden" data-pop="${cmd}" role="menu" aria-label="${label}">${list.map(([n,c])=>
     `<button type="button" data-cmd="${cmd}" data-val="${c}" title="${n}" aria-label="${label} ${n}" style="${c?`background:${c}`:''}" class="${c?'':'none'}">${c?'':'✕'}</button>`).join('')}</div>`;
   return `<div class="rte ${readonly?'ro':''}" data-rte="${id}">
-    <div class="rte-area" id="${id}" contenteditable="${readonly?'false':'true'}" role="textbox" aria-multiline="true" aria-label="메모" data-ph="${esc(placeholder||'')}">${memoHtml(value)}</div>
+    <div class="rte-area" id="${id}" contenteditable="${readonly?'false':'true'}" role="textbox" aria-multiline="true" aria-label="메모" data-ph="${esc(placeholder||'')}">${memoHtml(value).replace(/<span class="mt-chip">/g,'<span class="mt-chip" contenteditable="false">')}</div>
     ${readonly?'':`<div class="rte-bar" role="toolbar" aria-label="메모 서식">
       <button type="button" data-cmd="removeFormat" title="서식 지우기" aria-label="서식 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M12 4l-4 16M15 13l5 5M20 13l-5 5"/></svg></button>
       <span class="rte-sep"></span>
@@ -2327,6 +2474,60 @@ document.addEventListener('selectionchange', ()=>{
   const a = document.activeElement;
   if(a && a.classList && a.classList.contains('rte-area')){ rteSaveSel(a); rteSyncBar(a.closest('.rte')); }
 });
+// 메모 속 링크는 누르면 새 탭에서 열림 (편집 중에도)
+document.addEventListener('click', e=>{
+  const a = e.target.closest && e.target.closest('.rte-area a[href]'); if(!a) return;
+  e.preventDefault();
+  window.open(a.getAttribute('href'), '_blank', 'noopener');
+});
+// 링크로 넣은 주소는 저장 전에도 바로 링크 모양이 되도록 (입력 중 스페이스·엔터 때)
+// ── @ 언급: 메모에 @를 치면 팀원 목록 ──
+let mention = null;   // { area, node, start, q, i, list }
+function mentionClose(){ const p = document.getElementById('mention-pop'); if(p) p.remove(); mention = null; }
+function mentionCheck(area){
+  const sel = window.getSelection();
+  if(!sel.rangeCount || !sel.isCollapsed){ mentionClose(); return; }
+  const node = sel.anchorNode, off = sel.anchorOffset;
+  if(!node || node.nodeType!==3 || !area.contains(node) || (node.parentElement && node.parentElement.closest('.mt-chip'))){ mentionClose(); return; }
+  const before = node.nodeValue.slice(0, off), m = before.match(/(^|[\s\u00a0(])@([가-힣ㄱ-ㅎㅏ-ㅣA-Za-z]{0,8})$/);
+  if(!m){ mentionClose(); return; }
+  const q = m[2], list = MEMBERS.filter(n => !q || n.includes(q) || normName(n).includes(q) || n.slice(1).startsWith(q));
+  if(!list.length){ mentionClose(); return; }
+  mention = { area, node, start: off - q.length - 1, end: off, q, i: mention && mention.q===q ? Math.min(mention.i, list.length-1) : 0, list };
+  let pop = document.getElementById('mention-pop');
+  if(!pop){ pop = document.createElement('div'); pop.id = 'mention-pop'; pop.className = 'mention-pop'; pop.setAttribute('role','listbox'); document.body.appendChild(pop); }
+  pop.innerHTML = `<div class="mp-h">언급할 팀원</div>` + list.map((n,k)=>`<button type="button" role="option" class="${k===mention.i?'on':''}" data-k="${k}" aria-selected="${k===mention.i}"><span class="a" style="background:${ownerColor(n)}">${esc(n.length>=3?n.slice(1,2):n.slice(0,1))}</span>${esc(n)}${normName(n)===normName(me)?' <small>나</small>':''}</button>`).join('');
+  const r = sel.getRangeAt(0).cloneRange(); const rect = (r.getClientRects()[0] || area.getBoundingClientRect());
+  pop.style.left = Math.min(rect.left, window.innerWidth - 240) + 'px';
+  pop.style.top = (rect.bottom + 6 + 200 > window.innerHeight ? rect.top - 6 - pop.offsetHeight : rect.bottom + 6) + 'px';
+}
+function mentionPick(k){
+  if(!mention) return;
+  const { area, node, start, end, list } = mention, name = list[k];
+  // '@검색어'를 이름표로 바꾸고 바로 뒤에 커서
+  const r = document.createRange(); r.setStart(node, start); r.setEnd(node, end);
+  r.deleteContents();
+  const chip = document.createElement('span'); chip.className = 'mt-chip'; chip.contentEditable = 'false'; chip.textContent = '@' + name;
+  const space = document.createTextNode('\u00a0');
+  r.insertNode(space); r.insertNode(chip);
+  area.focus();
+  const sel = window.getSelection(), c = document.createRange(); c.setStart(space, 1); c.collapse(true);
+  sel.removeAllRanges(); sel.addRange(c);
+  area.dispatchEvent(new Event('input', { bubbles:true }));
+  mentionClose();
+}
+document.addEventListener('input', e=>{ const a = e.target.closest && e.target.closest('.rte-area'); if(a) mentionCheck(a); });
+document.addEventListener('keydown', e=>{
+  if(!mention || !e.target.closest || !e.target.closest('.rte-area')) return;
+  if(e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); mention.i = (mention.i + (e.key==='ArrowDown'?1:-1) + mention.list.length) % mention.list.length; mentionCheck(mention.area); }
+  else if(e.key==='Enter' || e.key==='Tab'){ e.preventDefault(); mentionPick(mention.i); }
+  else if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); mentionClose(); }
+}, true);
+document.addEventListener('mousedown', e=>{
+  const b = e.target.closest && e.target.closest('#mention-pop button');
+  if(b){ e.preventDefault(); mentionPick(+b.dataset.k); return; }
+  if(!e.target.closest || !e.target.closest('#mention-pop')) mentionClose();
+});
 // 붙여넣기는 서식을 정리해서 넣음 (웹·노션에서 복사한 큰 글씨·배경 방지)
 document.addEventListener('paste', e=>{
   const area = e.target.closest && e.target.closest('.rte-area'); if(!area) return;
@@ -2353,7 +2554,7 @@ function openOwnEditor(id, date){
   document.getElementById('o-time').value = x ? x.time : '';
   document.getElementById('o-state').value = x && x.state==='published' ? '발행완료' : '예정';
   document.getElementById('o-link').value = o ? o.link : '';
-  document.getElementById('o-memo-wrap').innerHTML = rteHtml('o-memo', o ? o.memo : '', '팀 내부 메모', !editable);
+  document.getElementById('o-memo-wrap').innerHTML = rteHtml('o-memo', o ? o.memo : '', '팀 내부 메모 · @로 팀원을 부르면 알림이 가요', !editable);
   const msgEl = document.getElementById('o-msg');
   msgEl.className = 'msg';
   msgEl.innerHTML = o && o.notion ? `노션에서 온 일정이라 수정은 노션에서 해 주세요. <a class="btn sm" href="${esc(o.link)}" target="_blank" rel="noopener">노션에서 열기 ↗</a>` : '';
@@ -2806,7 +3007,7 @@ function v2Body(r){
   </div>
   <div class="sec">
     <h4>메모</h4>
-    ${rteHtml('e-memo', r.memo, '팀 내부 메모 (요청팀에 공유되지 않아요)')}
+    ${rteHtml('e-memo', r.memo, '팀 내부 메모 (요청팀에 공유되지 않아요) · @로 팀원을 부르면 알림이 가요')}
   </div>`;
 }
 
