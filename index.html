@@ -527,6 +527,17 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .guide .wide{grid-column:1/-1}
 .guide table td{cursor:default}
 
+/* 주간 보기 */
+.cal-head b.wk{min-width:0;white-space:nowrap;padding:0 4px}
+.cal.week .dow small{margin-left:6px;font-weight:500;color:var(--faint);font-size:11px}
+.cal.week .dow.today{color:var(--pine)}
+.cal.week .cell{min-height:460px;padding:8px 8px 12px;gap:6px}
+.cal.week .cell .n{font-size:13px;margin-bottom:2px}
+.cal.week .ev{padding:8px 9px 9px;gap:4px}
+.cal.week .ev .ev-proj{-webkit-line-clamp:4;font-size:12.5px}
+.cal.week .ev-team{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal.week .wk-empty{font-size:11.5px;color:var(--faint);padding:6px 2px}
+.cal.week .cell.today{background:#F5F8FF}
 /* 담당자 색 설정 */
 .color-dlg{width:min(520px,94vw)}
 #color-overlay{z-index:64}
@@ -825,16 +836,17 @@ tbody tr:hover td{background:#F8FAFD}
         <div class="block cal-block">
           <div class="block-head cal-sticky1">
             <div class="cal-head">
-              <button class="btn sm" onclick="moveMonth(-1)" aria-label="이전 달">‹</button>
+              <button class="btn sm" id="cal-prev" onclick="moveMonth(-1)" aria-label="이전 달">‹</button>
               <b id="cal-title"></b>
-              <button class="btn sm" onclick="moveMonth(1)" aria-label="다음 달">›</button>
-              <button class="btn ghost sm" onclick="moveMonth(0)">이번 달</button>
+              <button class="btn sm" id="cal-next" onclick="moveMonth(1)" aria-label="다음 달">›</button>
+              <button class="btn ghost sm" id="cal-now" onclick="moveMonth(0)">이번 달</button>
               <button class="btn primary sm editor-only" onclick="openOwnEditor(null)">+ 자체 콘텐츠 추가</button>
               <button class="btn sm editor-only" id="notion-sync-btn" onclick="syncNotionNow()" title="노션 Contents Calendar를 지금 다시 불러와요">노션 동기화</button>
             </div>
             <div class="right">
               <div class="seg" id="cal-mode" role="tablist" aria-label="보기 방식">
-                <button data-m="grid" class="on" role="tab">캘린더</button>
+                <button data-m="grid" class="on" role="tab">월간</button>
+                <button data-m="week" role="tab">주간</button>
                 <button data-m="list" role="tab">리스트</button>
               </div>
               <select id="c-owner" class="btn sm"><option value="">담당 전체</option></select>
@@ -1674,7 +1686,7 @@ function renderInsight({ t, v2, overdue, needReply, perDay, ownerRows, chans, ch
     `<div class="hl"><small>지금 가장 먼저 볼 것</small><p>${hl}</p></div>` +
     rows.map(([tag,c,txt])=>`<div class="ins-row"><span class="ins-tag ${c}">${tag}</span><div>${txt}</div></div>`).join('');
 }
-function jumpCalendar(d){ const x = parseDate(d); calY = x.getFullYear(); calM = x.getMonth(); go('calendar'); }
+function jumpCalendar(d){ const x = parseDate(d); calY = x.getFullYear(); calM = x.getMonth(); calWeek = weekStart(x); go('calendar'); }
 function filterOwner(m){ go('requests'); const sel = document.getElementById('f-owner'); sel.value = m; renderRequests(); }
 
 // ══════════════════════════════════════
@@ -1730,10 +1742,29 @@ const val = id => document.getElementById(id).value;
 // ══════════════════════════════════════
 //  캘린더
 // ══════════════════════════════════════
+function weekStart(d){ const x = new Date(d); x.setHours(0,0,0,0); return addDays(x, -x.getDay()); }
+let calWeek = weekStart(now);   // 주간 보기: 그 주 일요일
+// 주간 보기에서 기준 달은 그 주 목요일이 속한 달
+function syncMonthToWeek(){ const th = addDays(calWeek, 4); calY = th.getFullYear(); calM = th.getMonth(); }
 function moveMonth(n){
-  if(n===0){ calY = now.getFullYear(); calM = now.getMonth(); }
+  if(calMode==='week'){
+    calWeek = n===0 ? weekStart(now) : addDays(calWeek, 7*n);
+    syncMonthToWeek();
+  } else if(n===0){ calY = now.getFullYear(); calM = now.getMonth(); }
   else { calM += n; if(calM<0){calM=11;calY--;} if(calM>11){calM=0;calY++;} }
   renderCalendar();
+}
+// 지금 보기에 보이는 기간 [시작, 끝] (ymd)
+function calRange(){
+  if(calMode==='week') return [ymd(calWeek), ymd(addDays(calWeek,6))];
+  const first = new Date(calY, calM, 1), gs = addDays(first, -first.getDay());
+  const ge = addDays(gs, addDays(gs,35).getMonth()===calM ? 41 : 34);
+  return [ymd(gs), ymd(ge)];
+}
+function weekTitle(){
+  const a = calWeek, b = addDays(calWeek, 6);
+  const right = b.getMonth()===a.getMonth() ? `${b.getDate()}일` : `${b.getMonth()+1}월 ${b.getDate()}일`;
+  return `${a.getMonth()+1}월 ${a.getDate()}일 ~ ${right}`;
 }
 // 담당자별 고정 색 (설정 탭 순서 기준)
 let MEMBER_COLORS = {};   // 설정 탭 B열에서 정한 담당자 색
@@ -1793,8 +1824,8 @@ function renderLegend(){
   const cfg = NOTION_SYNC_CFG, every = cfg ? `평일 ${cfg.start}~${cfg.end}시, ${cfg.every}시간마다` : '평일 업무 시간에';
   if(at) at.textContent = NOTION_SYNCED ? `노션 일정은 ${every} 자동으로 불러와요 (마지막 ${NOTION_SYNCED.slice(5,16).replace('-','/')}).` : '';
   const counts = {};
-  const mm = `${calY}-${pad(calM+1)}`;
-  planItems((r,x)=>x.state!=='skip' && String(x.date).startsWith(mm)).forEach(({x})=>{ const c = pClass(x.p); counts[c] = (counts[c]||0) + 1; });
+  const mm = `${calY}-${pad(calM+1)}`, [ws, we] = calRange();
+  planItems((r,x)=>x.state!=='skip' && (calMode==='week' ? (x.date>=ws && x.date<=we) : String(x.date).startsWith(mm))).forEach(({x})=>{ const c = pClass(x.p); counts[c] = (counts[c]||0) + 1; });
   document.getElementById('cal-legend').innerHTML =
     `<div class="lg-group"><span class="lg-title">채널</span>${CH_GROUPS.map(g=>`
       <button class="lg-chip ${g.cls} ${calGroup===g.cls?'on':''} ${calGroup && calGroup!==g.cls?'dim':''}" onclick="toggleCalGroup('${g.cls}')" title="${g.label}만 보기 / 다시 누르면 전체">
@@ -1838,6 +1869,11 @@ function togglePlacePop(open){
 function toggleCalGroup(cls){ calGroup = calGroup===cls ? '' : cls; renderCalendar(); }
 function toggleCalOwner(m){ const sel = document.getElementById('c-owner'); sel.value = sel.value===m ? '' : m; renderCalendar(); }
 function setCalMode(m){
+  if(m==='week' && calMode!=='week'){
+    // 보고 있던 달에 오늘이 있으면 이번 주, 아니면 그 달 첫 주
+    const t = new Date(now); calWeek = (t.getFullYear()===calY && t.getMonth()===calM) ? weekStart(t) : weekStart(new Date(calY, calM, 1));
+    syncMonthToWeek();
+  }
   calMode = m; try{ localStorage.setItem('hub_cal_mode', m); }catch(e){}
   renderCalendar();
 }
@@ -1850,9 +1886,15 @@ function measureCalSticky(){
 if(window.ResizeObserver){ const ro = new ResizeObserver(()=>measureCalSticky()); requestAnimationFrame(()=>{ const b = document.querySelector('.cal-block'); if(b){ ro.observe(b.querySelector('.cal-sticky1')); ro.observe(b.querySelector('.cal-sticky2')); } }); }
 function renderCalendar(){
   requestAnimationFrame(measureCalSticky);
-  document.getElementById('cal-title').textContent = `${calY}년 ${calM+1}월`;
+  const wk = calMode==='week';
+  document.getElementById('cal-title').textContent = wk ? weekTitle() : `${calY}년 ${calM+1}월`;
+  document.getElementById('cal-title').classList.toggle('wk', wk);
+  document.getElementById('cal-prev').setAttribute('aria-label', wk ? '이전 주' : '이전 달');
+  document.getElementById('cal-next').setAttribute('aria-label', wk ? '다음 주' : '다음 달');
+  document.getElementById('cal-now').textContent = wk ? '이번 주' : '이번 달';
   document.querySelectorAll('#cal-mode button').forEach(b=>b.classList.toggle('on', b.dataset.m===calMode));
-  document.getElementById('cal').classList.toggle('hidden', calMode!=='grid');
+  document.getElementById('cal').classList.toggle('hidden', calMode==='list');
+  document.getElementById('cal').classList.toggle('week', wk);
   document.getElementById('cal-list').classList.toggle('hidden', calMode!=='list');
   renderLegend();
   const items = calItems();
@@ -1860,32 +1902,35 @@ function renderCalendar(){
   const info = document.getElementById('cs-info');
   if(q){
     // 캘린더 화면에 보이는 범위(앞뒤 달 날짜 포함) 기준으로 셈
-    const first = new Date(calY, calM, 1), gs = addDays(first, -first.getDay());
-    const ge = addDays(gs, addDays(gs,35).getMonth()===calM ? 41 : 34);
-    const shown = items.filter(it=>it.x.date >= ymd(gs) && it.x.date <= ymd(ge)).length, other = items.length - shown;
+    const [gs, ge] = calRange();
+    const shown = items.filter(it=>it.x.date >= gs && it.x.date <= ge).length, other = items.length - shown;
     info.innerHTML = calMode==='list'
       ? `전체 기간 <b>${items.length}건</b>${items.length?'':' · 검색어를 바꿔 보세요'}`
-      : `이 화면 <b>${shown}건</b>${other?` · 다른 달에 ${other}건 더 있어요 <button class="btn sm" onclick="setCalMode('list')">리스트로 전체 보기</button>`:''}`;
+      : `이 화면 <b>${shown}건</b>${other?` · 다른 ${wk?'주':'달'}에 ${other}건 더 있어요 <button class="btn sm" onclick="setCalMode('list')">리스트로 전체 보기</button>`:''}`;
   } else info.innerHTML = '';
   const byDay = {};
   items.forEach(it=>{ (byDay[it.x.date] = byDay[it.x.date] || []).push(it); });
   Object.values(byDay).forEach(l=>l.sort((a,b)=>(a.x.time||'99').localeCompare(b.x.time||'99')));
-  if(calMode==='list') renderCalList(byDay); else renderCalGrid(byDay);
+  if(calMode==='list') renderCalList(byDay); else renderCalGrid(byDay, wk);
   renderUnassigned();
 }
 
-function renderCalGrid(byDay){
+function renderCalGrid(byDay, wk){
   const first = new Date(calY, calM, 1);
-  const start = addDays(first, -first.getDay());
+  const start = wk ? calWeek : addDays(first, -first.getDay());
   const t = today();
-  let html = DOW.map((d,i)=>`<div class="dow ${i===0?'sun':''}">${d}</div>`).join('');
-  for(let i=0;i<42;i++){
+  let html = DOW.map((d,i)=>{
+    if(!wk) return `<div class="dow ${i===0?'sun':''}">${d}</div>`;
+    const dd = addDays(start,i), k = ymd(dd), n = (byDay[k]||[]).length;
+    return `<div class="dow ${i===0||holidayOf(dd)?'sun':''} ${k===t?'today':''}">${d}<small>${n?n+'건':''}</small></div>`;
+  }).join('');
+  for(let i=0;i<(wk?7:42);i++){
     const d = addDays(start,i), k = ymd(d);
-    if(i>=35 && d.getMonth()!==calM) break;
+    if(!wk && i>=35 && d.getMonth()!==calM) break;
     const hol = holidayOf(d);
     const evs = byDay[k] || [];
-    html += `<div class="cell ${d.getMonth()!==calM?'out':''} ${k===t?'today':''} ${(hol||d.getDay()===0)?'hday':''}" data-date="${k}">
-      <div class="n"><b>${d.getDate()}</b>${hol?`<span class="hol">${hol}</span>`:''}${canEdit()?`<button class="add" onclick="openOwnEditor(null,'${k}')" title="${short(k)} 자체 콘텐츠 추가" aria-label="${short(k)} 자체 콘텐츠 추가">+</button>`:''}</div>
+    html += `<div class="cell ${!wk&&d.getMonth()!==calM?'out':''} ${k===t?'today':''} ${(hol||d.getDay()===0)?'hday':''}" data-date="${k}">
+      <div class="n"><b>${wk&&(d.getDate()===1||i===0)?(d.getMonth()+1)+'/':''}${d.getDate()}</b>${hol?`<span class="hol">${hol}</span>`:''}${canEdit()?`<button class="add" onclick="openOwnEditor(null,'${k}')" title="${short(k)} 자체 콘텐츠 추가" aria-label="${short(k)} 자체 콘텐츠 추가">+</button>`:''}</div>
       ${evs.map(({r,x,i})=>{
         const drag = canEdit() && !r.legacy && !r.notion;
         const who = x.owner || r.owner || '';
@@ -1896,10 +1941,11 @@ function renderCalGrid(byDay){
           title="${esc(r.project+'\n'+pl+(x.time?' '+x.time:'')+'\n담당 '+(who||'미정')+(r.own?'\n브크팀 자체 콘텐츠':'')+(x.state==='published'?'\n발행완료':''))}">
           <div class="ev-meta">${r.own?`<span class="own-tag ${r.notion?'nt':''}">${r.notion?'노션':'자체'}</span>`:''}<span class="pl">${esc(pl)}</span>${x.time?`<span class="tm">· ${x.time}</span>`:''}${x.state==='published'?'<span class="done-tag">완료</span>':''}</div>
           <div class="ev-proj">${hl(r.project)}</div>
+          ${wk?`<div class="ev-team">${r.own?(r.notion?'노션 캘린더':'브크팀 자체'):esc([r.team, r.requester].filter(Boolean).join(' · '))}</div>`:''}
           <div class="ev-who">${ownerChip(who)}${x.url&&isUrl(x.url)?`<a class="ev-link" href="${esc(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="배포한 콘텐츠 열기">↗</a>`:''}</div>
         </div>`;
       }).join('')}
-    </div>`;
+    ${wk&&!evs.length?'<div class="wk-empty">일정 없음</div>':''}</div>`;
   }
   document.getElementById('cal').innerHTML = html;
   bindCalDrag();
@@ -1968,7 +2014,7 @@ function renderUnassigned(){
   const groups = [];
   list.forEach(it=>{ let g = groups.find(x=>x.r===it.r); if(!g) groups.push(g = { r:it.r, items:[] }); g.items.push(it); });
   groups.sort((a,b)=>(a.r.promoStart||'9').localeCompare(b.r.promoStart||'9'));
-  const drag = canEdit() && calMode==='grid';
+  const drag = canEdit() && calMode!=='list';
   const t = today();
   box.innerHTML = `<div class="un-head"><h3>일정 미배정 <em>${list.length}</em></h3>
     <p>${drag ? '채널을 캘린더 날짜로 끌어다 놓으면 발행일이 잡혀요. 끄는 동안 발행 기간(D~D+5)이 초록색으로 표시돼요.' : canEdit() ? '캘린더 보기에서 끌어다 놓을 수 있어요.' : '아직 발행일이 정해지지 않은 채널이에요.'}</p></div>
