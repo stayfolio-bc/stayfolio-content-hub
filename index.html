@@ -570,6 +570,59 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .mention-pop button small{color:var(--faint);font-size:11px;margin-left:auto}
 .mention-pop .a{width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .rte-area a{cursor:pointer}
+/* 메모 템플릿 */
+.rte-bar .rte-tpl{width:auto;padding:0 9px;gap:5px;color:#2563EB;background:#E8EFFE;font-weight:600;font-size:12.5px}
+.rte-bar .rte-tpl svg{width:15px;height:15px}
+.rte-bar .rte-tpl:hover{background:#DBE6FE;color:#1D4ED8}
+.tp-pop{position:fixed;z-index:300;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(15,30,61,.22);display:grid;grid-template-columns:260px 1fr;overflow:hidden;height:min(440px,70vh)}
+.tp-pop.empty{display:block;height:auto}
+.tp-l{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tp-s{margin:10px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 9px;color:var(--faint)}
+.tp-s svg{width:14px;height:14px;flex-shrink:0}
+.tp-s input{border:none;outline:none;height:32px;flex:1;font-size:12.5px;background:none;min-width:0}
+.tp-h{font-size:11px;color:var(--faint);font-weight:600;padding:0 14px 4px}
+.tp-list{overflow:auto;flex:1;padding:0 6px 6px}
+.tp-i{display:flex;align-items:center;gap:9px;width:100%;padding:7px 9px;border-radius:7px;font-size:13px;color:#334155;border:none;background:none;text-align:left;cursor:pointer;font-family:inherit}
+.tp-i .e{width:20px;text-align:center;flex-shrink:0}
+.tp-i .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-i:hover{background:var(--sunk)}
+.tp-i.on{background:#E8EFFE;color:var(--ink);font-weight:600}
+.tp-none{font-size:12px;color:var(--faint);padding:8px 10px}
+.tp-f{border-top:1px solid var(--line);padding:6px}
+.tp-f button{display:block;width:100%;text-align:left;border:none;background:none;padding:7px 9px;font-size:12.5px;color:#2563EB;border-radius:7px;cursor:pointer;font-family:inherit}
+.tp-f button:hover{background:#E8EFFE}
+.tp-r{display:flex;flex-direction:column;min-height:0;min-width:0}
+.tp-pv{flex:1;padding:14px 18px;font-size:12.5px;line-height:1.7;color:#334155;background:#FBFCFE;overflow:auto;overflow-wrap:anywhere}
+.tp-pv .lb{font-size:11px;color:var(--faint);font-weight:600;margin-bottom:6px}
+.tp-pv .tp-title{display:flex;gap:6px;font-weight:700;font-size:14px;color:var(--ink);margin-bottom:6px}
+.tp-act{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line)}
+.tp-empty{padding:26px 26px 22px;text-align:center}
+.tp-empty .ic{font-size:28px}
+.tp-empty b{display:block;font-size:14.5px;margin:6px 0 4px}
+.tp-empty p{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+.tp-empty .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#tpl-dlg{width:min(1000px,96vw);height:min(680px,92vh)}
+#tpl-overlay{z-index:69}
+#tpl-dlg{z-index:70}
+.tpl-sub{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.tpl-body{flex:1;display:grid;grid-template-columns:280px 1fr;min-height:0;border-top:1px solid var(--line)}
+.tpl-side{border-right:1px solid var(--line);background:#FBFCFE;padding:10px 8px;overflow:auto}
+.tpl-new{display:block;width:100%;text-align:left;padding:9px 11px;margin-bottom:6px;border:1px dashed #BFDBFE;border-radius:8px;color:#2563EB;font-size:13px;font-weight:600;background:#fff;cursor:pointer}
+.tpl-new:hover{background:#E8EFFE}
+.tpl-main{padding:18px 22px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+.tm-row{display:flex;gap:10px}
+.tm-emo{width:48px;height:42px;border:1px solid var(--line);border-radius:9px;text-align:center;font-size:20px;padding:0}
+.tm-name{flex:1;height:42px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:15px;font-weight:700}
+.tm-emo:focus,.tm-name:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 3px #E8EFFE}
+.tm-meta{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tm-meta span{background:#EEF2F8;border-radius:6px;padding:2px 8px;color:#334155}
+.tpl-main .rte{flex:1;min-height:260px}
+.tpl-main .rte-area{height:auto;flex:1;max-height:none;resize:none;min-height:220px}
+.tm-ft{display:flex;justify-content:space-between;align-items:center}
+.tm-ft .row{display:flex;gap:8px}
+.tm-del{border:none;background:none;color:#EF4444;font-size:12.5px;cursor:pointer;padding:4px 6px;border-radius:6px}
+.tm-del:hover{background:#FEF2F2}
+@media (max-width:760px){ .tp-pop{grid-template-columns:1fr} .tp-r{display:none} .tpl-body{grid-template-columns:1fr} .tpl-side{max-height:160px;border-right:none;border-bottom:1px solid var(--line)} }
 /* 메모 서식 편집기 */
 .rte{border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;transition:border-color .15s, box-shadow .15s}
 .rte:focus-within{border-color:#2563EB;box-shadow:0 0 0 3px #E8EFFE}
@@ -596,6 +649,14 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .rte-pop button.none{font-size:10px;color:var(--muted);background:var(--surface)}
 .rte-pop button:hover{box-shadow:0 0 0 2px var(--ink)}
 /* 주간 보기 */
+.span-seg button{min-width:44px}
+.cal.week.w2 .cell{min-height:300px}
+.cal.week.w2 .cell .n{margin-bottom:0}
+.wk-cnt{font-size:11px;color:var(--faint);font-weight:500;margin-left:6px}
+.cal.week.w2 .wk-empty{display:none}
+.cal.week.w2 .ev-team{display:none}
+.cal.week.w2 .ev{padding:6px 8px 7px}
+.cal.week.w2 .ev .ev-proj{-webkit-line-clamp:2;font-size:12px}
 .cal-head b.wk{min-width:0;white-space:nowrap;padding:0 4px}
 .cal.week .dow small{margin-left:6px;font-weight:500;color:var(--faint);font-size:11px}
 .cal.week .dow.today{color:var(--pine)}
@@ -815,6 +876,7 @@ tbody tr:hover td{background:#F8FAFD}
       <button data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg>요청 프로세스 안내</button>
       <div class="nav-label editor-only">설정</div>
       <button type="button" class="editor-only" data-act="colors" onclick="event.stopPropagation();openColorDlg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4"/><circle cx="12" cy="7.5" r="1.4"/><circle cx="15.5" cy="10" r="1.4"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/></svg>담당자 색 설정</button>
+      <button type="button" class="editor-only" data-act="tpl" onclick="event.stopPropagation();openTplDlg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>메모 템플릿</button>
     </nav>
     <div class="side-foot">
       <button class="btn ghost sm" onclick="load(false,true)" style="justify-content:flex-start;padding-left:0;gap:8px"><svg style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>새로고침</button>
@@ -924,6 +986,10 @@ tbody tr:hover td{background:#F8FAFD}
                 <button data-m="week" role="tab">주간</button>
                 <button data-m="list" role="tab">리스트</button>
               </div>
+              <div class="seg span-seg hidden" id="cal-span" role="tablist" aria-label="주간 보기 기간">
+                <button type="button" data-s="1" role="tab" onclick="setCalSpan(1)">1주</button>
+                <button type="button" data-s="2" role="tab" onclick="setCalSpan(2)">2주</button>
+              </div>
               <select id="c-owner" class="btn sm"><option value="">담당 전체</option></select>
               <div class="ms" id="c-place-ms">
                 <button type="button" class="btn sm ms-btn" id="c-place-btn" aria-haspopup="true" aria-expanded="false">게재위치 전체</button>
@@ -987,6 +1053,15 @@ tbody tr:hover td{background:#F8FAFD}
 
 <div class="toast" id="toast"></div>
 
+<!-- 메모 템플릿 관리 -->
+<div class="overlay" id="tpl-overlay" onclick="closeTplDlg()"></div>
+<div class="own-dlg tpl-dlg" id="tpl-dlg" role="dialog" aria-modal="true" aria-labelledby="tpl-title">
+  <div class="own-head"><div><h3 id="tpl-title">메모 템플릿 관리</h3><p class="tpl-sub">등록한 템플릿은 팀원 모두가 요청 상세·자체 콘텐츠 메모에서 불러와 쓸 수 있어요</p></div><button class="btn ghost sm" onclick="closeTplDlg()" aria-label="닫기">✕</button></div>
+  <div class="tpl-body">
+    <div class="tpl-side"><button type="button" class="tpl-new" onclick="tplEdit(null)">＋ 새 템플릿</button><div id="tpl-side-list"></div></div>
+    <div class="tpl-main" id="tpl-main"></div>
+  </div>
+</div>
 <!-- 담당자 색 설정 -->
 <div class="overlay" id="color-overlay" onclick="closeColorDlg()"></div>
 <div class="own-dlg color-dlg" id="color-dlg" role="dialog" aria-modal="true" aria-labelledby="color-title">
@@ -1282,6 +1357,7 @@ function flagsOf(r){
 function applyData(j){
   MEMBERS = (j.members || []).filter(m => !INACTIVE_MEMBERS.some(x => normName(x) === normName(m)));
   MEMBER_COLORS = j.memberColors || {};
+  TEMPLATES = j.templates || [];
   ALL = [ ...(j.data||[]).map(fromV2), ...(j.legacy||[]).map(fromLegacy) ];
   OWN = (j.own||[]).map(fromOwn);
   SHEET_GIDS = j.sheet || {};
@@ -1820,11 +1896,18 @@ const val = id => document.getElementById(id).value;
 // ══════════════════════════════════════
 function weekStart(d){ const x = new Date(d); x.setHours(0,0,0,0); return addDays(x, -x.getDay()); }
 let calWeek = weekStart(now);   // 주간 보기: 그 주 일요일
+let calSpan = 1;                // 주간 보기 기간: 1주 / 2주
+try{ calSpan = localStorage.getItem('hub_cal_span')==='2' ? 2 : 1; }catch(e){}
+function setCalSpan(n){
+  calSpan = n===2 ? 2 : 1;
+  try{ localStorage.setItem('hub_cal_span', String(calSpan)); }catch(e){}
+  renderCalendar();
+}
 // 주간 보기에서 기준 달은 그 주 목요일이 속한 달
 function syncMonthToWeek(){ const th = addDays(calWeek, 4); calY = th.getFullYear(); calM = th.getMonth(); }
 function moveMonth(n){
   if(calMode==='week'){
-    calWeek = n===0 ? weekStart(now) : addDays(calWeek, 7*n);
+    calWeek = n===0 ? weekStart(now) : addDays(calWeek, 7*calSpan*n);
     syncMonthToWeek();
   } else if(n===0){ calY = now.getFullYear(); calM = now.getMonth(); }
   else { calM += n; if(calM<0){calM=11;calY--;} if(calM>11){calM=0;calY++;} }
@@ -1832,13 +1915,13 @@ function moveMonth(n){
 }
 // 지금 보기에 보이는 기간 [시작, 끝] (ymd)
 function calRange(){
-  if(calMode==='week') return [ymd(calWeek), ymd(addDays(calWeek,6))];
+  if(calMode==='week') return [ymd(calWeek), ymd(addDays(calWeek, 7*calSpan-1))];
   const first = new Date(calY, calM, 1), gs = addDays(first, -first.getDay());
   const ge = addDays(gs, addDays(gs,35).getMonth()===calM ? 41 : 34);
   return [ymd(gs), ymd(ge)];
 }
 function weekTitle(){
-  const a = calWeek, b = addDays(calWeek, 6);
+  const a = calWeek, b = addDays(calWeek, 7*calSpan-1);
   const right = b.getMonth()===a.getMonth() ? `${b.getDate()}일` : `${b.getMonth()+1}월 ${b.getDate()}일`;
   return `${a.getMonth()+1}월 ${a.getDate()}일 ~ ${right}`;
 }
@@ -1965,12 +2048,16 @@ function renderCalendar(){
   const wk = calMode==='week';
   document.getElementById('cal-title').textContent = wk ? weekTitle() : `${calY}년 ${calM+1}월`;
   document.getElementById('cal-title').classList.toggle('wk', wk);
-  document.getElementById('cal-prev').setAttribute('aria-label', wk ? '이전 주' : '이전 달');
-  document.getElementById('cal-next').setAttribute('aria-label', wk ? '다음 주' : '다음 달');
+  const wl = calSpan===2 ? '2주' : '주';
+  document.getElementById('cal-prev').setAttribute('aria-label', wk ? `이전 ${wl}` : '이전 달');
+  document.getElementById('cal-next').setAttribute('aria-label', wk ? `다음 ${wl}` : '다음 달');
+  document.getElementById('cal-span').classList.toggle('hidden', !wk);
+  document.querySelectorAll('#cal-span button').forEach(b=>{ const on = +b.dataset.s===calSpan; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   document.getElementById('cal-now').textContent = wk ? '이번 주' : '이번 달';
   document.querySelectorAll('#cal-mode button').forEach(b=>b.classList.toggle('on', b.dataset.m===calMode));
   document.getElementById('cal').classList.toggle('hidden', calMode==='list');
   document.getElementById('cal').classList.toggle('week', wk);
+  document.getElementById('cal').classList.toggle('w2', wk && calSpan===2);
   document.getElementById('cal-list').classList.toggle('hidden', calMode!=='list');
   renderLegend();
   const items = calItems();
@@ -1996,17 +2083,17 @@ function renderCalGrid(byDay, wk){
   const start = wk ? calWeek : addDays(first, -first.getDay());
   const t = today();
   let html = DOW.map((d,i)=>{
-    if(!wk) return `<div class="dow ${i===0?'sun':''}">${d}</div>`;
+    if(!wk || calSpan===2) return `<div class="dow ${i===0?'sun':''}">${d}</div>`;
     const dd = addDays(start,i), k = ymd(dd), n = (byDay[k]||[]).length;
     return `<div class="dow ${i===0||holidayOf(dd)?'sun':''} ${k===t?'today':''}">${d}<small>${n?n+'건':''}</small></div>`;
   }).join('');
-  for(let i=0;i<(wk?7:42);i++){
+  for(let i=0;i<(wk?7*calSpan:42);i++){
     const d = addDays(start,i), k = ymd(d);
     if(!wk && i>=35 && d.getMonth()!==calM) break;
     const hol = holidayOf(d);
     const evs = byDay[k] || [];
     html += `<div class="cell ${!wk&&d.getMonth()!==calM?'out':''} ${k===t?'today':''} ${(hol||d.getDay()===0)?'hday':''}" data-date="${k}">
-      <div class="n"><b>${wk&&(d.getDate()===1||i===0)?(d.getMonth()+1)+'/':''}${d.getDate()}</b>${hol?`<span class="hol">${hol}</span>`:''}${canEdit()?`<button class="add" onclick="openOwnEditor(null,'${k}')" title="${short(k)} 자체 콘텐츠 추가" aria-label="${short(k)} 자체 콘텐츠 추가">+</button>`:''}</div>
+      <div class="n"><b>${wk&&(d.getDate()===1||i===0)?(d.getMonth()+1)+'/':''}${d.getDate()}</b>${wk&&calSpan===2&&evs.length?`<small class="wk-cnt">${evs.length}건</small>`:''}${hol?`<span class="hol">${hol}</span>`:''}${canEdit()?`<button class="add" onclick="openOwnEditor(null,'${k}')" title="${short(k)} 자체 콘텐츠 추가" aria-label="${short(k)} 자체 콘텐츠 추가">+</button>`:''}</div>
       ${evs.map(({r,x,i})=>{
         const drag = canEdit() && !r.legacy && !r.notion;
         const who = x.owner || r.owner || '';
@@ -2325,6 +2412,189 @@ function openNoti(id){
   if(exists) openPanel(x.ref); else toast('삭제됐거나 찾을 수 없는 항목이에요.');
 }
 
+// ── 메모 템플릿 ──
+// '메모템플릿' 탭에 저장. 팀원 누구나 만들고 고칠 수 있음
+let TEMPLATES = [];
+let tplPick = null;     // { rte, area, q, sel }
+function tplLabel(t){ return `<span class="e">${esc(t.emoji || '📄')}</span><span class="nm">${esc(t.name)}</span>`; }
+function tplSorted(){ return TEMPLATES.slice().sort((a,b)=>a.name.localeCompare(b.name,'ko')); }
+function tplRange(area){ return rteSaved && area.contains(rteSaved.startContainer) ? rteSaved.cloneRange() : null; }
+function openTplPicker(rte, btn){
+  const area = rte.querySelector('.rte-area');
+  closeTplPicker();
+  tplPick = { rte, area, q:'', sel: (tplSorted()[0]||{}).id || null, range: tplRange(area) };
+  const pop = document.createElement('div'); pop.id = 'tpl-pop'; pop.className = 'tp-pop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','메모 템플릿');
+  document.body.appendChild(pop);
+  renderTplPicker();
+  const r = btn.getBoundingClientRect(), w = Math.min(TEMPLATES.length ? 640 : 440, window.innerWidth - 24);
+  pop.style.width = w + 'px';
+  pop.style.left = Math.max(12, Math.min(r.right - w, window.innerWidth - w - 12)) + 'px';
+  const h = pop.offsetHeight;
+  pop.style.top = (r.top - h - 8 > 12 ? r.top - h - 8 : Math.min(r.bottom + 8, window.innerHeight - h - 12)) + 'px';
+  const q = pop.querySelector('.tp-q'); if(q) q.focus();
+}
+function closeTplPicker(){ const p = document.getElementById('tpl-pop'); if(p) p.remove(); tplPick = null; }
+function renderTplPicker(keepList){
+  const pop = document.getElementById('tpl-pop'); if(!pop || !tplPick) return;
+  const q = tplPick.q.trim();
+  const list = tplSorted().filter(t => !q || t.name.includes(q) || normName(t.name).toLowerCase().includes(normName(q).toLowerCase()));
+  if(!list.some(t=>t.id===tplPick.sel)) tplPick.sel = list[0] ? list[0].id : null;
+  const cur = TEMPLATES.find(t=>t.id===tplPick.sel);
+  if(!TEMPLATES.length){
+    pop.classList.add('empty');
+    pop.innerHTML = `<div class="tp-empty"><div class="ic">📋</div><b>아직 등록된 템플릿이 없어요</b><p>자주 쓰는 메모 양식을 템플릿으로 만들어 두면<br>여기서 골라 바로 넣을 수 있어요.</p>
+      <div class="row">${rteValue(tplPick.area.id)?'<button type="button" class="btn sm" onclick="tplFromMemo()">지금 메모를 템플릿으로 저장</button>':''}<button type="button" class="btn sm primary" onclick="closeTplPicker();openTplDlg(null,true)">＋ 새 템플릿 만들기</button></div></div>`;
+    return;
+  }
+  pop.classList.remove('empty');
+  const listHtml = list.map(t=>`<button type="button" class="tp-i ${t.id===tplPick.sel?'on':''}" data-id="${esc(t.id)}" role="option" aria-selected="${t.id===tplPick.sel}">${tplLabel(t)}</button>`).join('') || '<div class="tp-none">검색 결과가 없어요</div>';
+  if(keepList && pop.querySelector('.tp-list')){
+    pop.querySelector('.tp-list').innerHTML = listHtml;
+    pop.querySelector('.tp-h').textContent = `팀 템플릿 ${list.length}`;
+  } else {
+    pop.innerHTML = `<div class="tp-l">
+      <label class="tp-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="tp-q" type="search" placeholder="템플릿 검색" value="${esc(tplPick.q)}" aria-label="템플릿 검색"></label>
+      <div class="tp-h">팀 템플릿 ${list.length}</div>
+      <div class="tp-list" role="listbox">${listHtml}</div>
+      <div class="tp-f"><button type="button" onclick="tplFromMemo()">＋ 지금 메모를 템플릿으로 저장</button><button type="button" onclick="closeTplPicker();openTplDlg()">⚙ 템플릿 관리</button></div>
+    </div>
+    <div class="tp-r"><div class="tp-pv"></div>
+      <div class="tp-act"><button type="button" class="btn sm" onclick="tplInsert(true)">메모 끝에 추가</button><button type="button" class="btn sm primary" onclick="tplInsert(false)">이 템플릿 넣기</button></div></div>`;
+  }
+  pop.querySelector('.tp-pv').innerHTML = cur ? `<div class="lb">미리보기</div><div class="tp-title">${tplLabel(cur)}</div><div class="rte-view">${memoHtml(cur.html) || '<span class="tp-none">내용이 비어 있어요</span>'}</div>` : '';
+  pop.querySelectorAll('.tp-act button').forEach(b=>b.disabled = !cur);
+}
+function tplInsert(atEnd){
+  if(!tplPick) return;
+  const t = TEMPLATES.find(x=>x.id===tplPick.sel); if(!t) return;
+  const { area, range } = tplPick;
+  const html = memoHtml(t.html);
+  area.focus();
+  const sel = window.getSelection(); sel.removeAllRanges();
+  let r = (!atEnd && range) ? range : null;
+  if(!r){ r = document.createRange(); r.selectNodeContents(area); r.collapse(false); }
+  sel.addRange(r);
+  try{ document.execCommand('styleWithCSS', false, false); }catch(e){}
+  const hasText = !!area.textContent.trim() || !!area.querySelector('li');
+  document.execCommand('insertHTML', false, (atEnd && hasText ? '<div><br></div>' : '') + html);
+  rteSaveSel(area);
+  closeTplPicker();
+  toast(`‘${t.emoji ? t.emoji + ' ' : ''}${t.name}’ 템플릿을 넣었어요 · 되돌리려면 Ctrl+Z`);
+}
+function tplFromMemo(){
+  const html = tplPick ? rteValue(tplPick.area.id) : '';
+  closeTplPicker();
+  openTplDlg(null, true, html);
+}
+// 고르기 창 이벤트
+document.addEventListener('mousedown', e=>{
+  const b = e.target.closest && e.target.closest('.rte-bar [data-tpl]');
+  if(b){ e.preventDefault(); const rte = b.closest('.rte'); if(document.getElementById('tpl-pop')) closeTplPicker(); else { rteSaveSel(rte.querySelector('.rte-area')); openTplPicker(rte, b); } return; }
+  if(!e.target.closest || !e.target.closest('#tpl-pop')) closeTplPicker();
+}, true);
+document.addEventListener('click', e=>{
+  const i = e.target.closest && e.target.closest('#tpl-pop .tp-i');
+  if(i && tplPick){ tplPick.sel = i.dataset.id; renderTplPicker(true); }
+});
+document.addEventListener('dblclick', e=>{
+  const i = e.target.closest && e.target.closest('#tpl-pop .tp-i');
+  if(i && tplPick){ tplPick.sel = i.dataset.id; tplInsert(false); }
+});
+document.addEventListener('mouseover', e=>{
+  const i = e.target.closest && e.target.closest('#tpl-pop .tp-i');
+  if(i && tplPick && tplPick.sel !== i.dataset.id){ tplPick.sel = i.dataset.id; renderTplPicker(true); }
+});
+document.addEventListener('input', e=>{
+  if(e.target.classList && e.target.classList.contains('tp-q') && tplPick){ tplPick.q = e.target.value; renderTplPicker(true); }
+});
+document.addEventListener('keydown', e=>{
+  if(!tplPick || !document.getElementById('tpl-pop')) return;
+  if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); closeTplPicker(); return; }
+  if(!(e.target.classList && e.target.classList.contains('tp-q'))) return;
+  const ids = [...document.querySelectorAll('#tpl-pop .tp-i')].map(b=>b.dataset.id);
+  if(!ids.length) return;
+  if(e.key==='ArrowDown' || e.key==='ArrowUp'){
+    e.preventDefault(); const k = ids.indexOf(tplPick.sel);
+    tplPick.sel = ids[(k + (e.key==='ArrowDown'?1:-1) + ids.length) % ids.length]; renderTplPicker(true);
+    const on = document.querySelector('#tpl-pop .tp-i.on'); if(on) on.scrollIntoView({block:'nearest'});
+  } else if(e.key==='Enter'){ e.preventDefault(); tplInsert(false); }
+}, true);
+
+// 관리 창
+let tplEditing = null;   // { id|null, dirty }
+function openTplDlg(id, isNew, html){
+  if(!canEdit()) return;
+  document.getElementById('tpl-overlay').classList.add('on');
+  document.getElementById('tpl-dlg').classList.add('on');
+  if(isNew) tplEdit(null, html || '');
+  else tplEdit(id || (tplEditing && tplEditing.id) || (tplSorted()[0]||{}).id || null, undefined, true);
+}
+function closeTplDlg(force){
+  if(!force && tplEditing && tplEditing.dirty && !confirm('저장하지 않은 템플릿 내용이 있어요. 닫을까요?')) return;
+  document.getElementById('tpl-overlay').classList.remove('on');
+  document.getElementById('tpl-dlg').classList.remove('on');
+  tplEditing = null;
+}
+function renderTplSide(){
+  document.getElementById('tpl-side-list').innerHTML = tplSorted().map(t=>
+    `<button type="button" class="tp-i ${tplEditing&&tplEditing.id===t.id?'on':''}" onclick="tplEdit('${esc(t.id)}')">${tplLabel(t)}</button>`).join('')
+    || '<div class="tp-none" style="padding:14px 10px">아직 템플릿이 없어요</div>';
+}
+function tplEdit(id, html, skipDirtyCheck){
+  if(!skipDirtyCheck && tplEditing && tplEditing.dirty && !confirm('저장하지 않은 내용이 있어요. 다른 템플릿으로 넘어갈까요?')) return;
+  const t = id ? TEMPLATES.find(x=>x.id===id) : null;
+  if(id && !t) id = null;
+  tplEditing = { id: t ? t.id : null, dirty: !!(html && !t) };
+  const main = document.getElementById('tpl-main');
+  main.innerHTML = `<div class="tm-row">
+      <input id="tpl-emoji" class="tm-emo" maxlength="4" value="${esc(t ? t.emoji : '📄')}" aria-label="이모지" title="이모지 (Windows: 윈도우키+. / Mac: Ctrl+Cmd+Space)">
+      <input id="tpl-name" class="tm-name" placeholder="템플릿 이름 (예: 플러스 이벤트)" value="${esc(t ? t.name : '')}" aria-label="템플릿 이름">
+    </div>
+    <div class="tm-meta">${t ? `만든 사람 <span>${esc(t.by||'-')}</span> 최종 수정 <span>${esc(t.updatedAt ? short(t.updatedAt.slice(0,10)) + ' ' + t.updatedAt.slice(11,16) : '-')}${t.updatedBy?' · '+esc(t.updatedBy):''}</span>` : '<span>새 템플릿</span> 이름과 내용을 쓰고 저장하면 팀 모두에게 바로 보여요'}</div>
+    ${rteHtml('tpl-body', t ? t.html : (html || ''), '템플릿 내용을 써 주세요. 굵게·목록·색 같은 서식도 그대로 저장돼요.', false, { noTpl:true })}
+    <div class="tm-ft">${t ? `<button type="button" class="tm-del" onclick="tplDelete('${esc(t.id)}')">이 템플릿 삭제</button>` : '<span></span>'}
+      <div class="row"><button type="button" class="btn" onclick="closeTplDlg()">닫기</button><button type="button" class="btn primary" id="tpl-save" onclick="tplSave()">템플릿 저장</button></div></div>`;
+  main.querySelectorAll('#tpl-emoji,#tpl-name').forEach(i=>i.addEventListener('input', ()=>{ if(tplEditing) tplEditing.dirty = true; }));
+  main.querySelector('#tpl-body').addEventListener('input', ()=>{ if(tplEditing) tplEditing.dirty = true; });
+  renderTplSide();
+  if(!t) setTimeout(()=>document.getElementById('tpl-name').focus(), 30);
+}
+async function tplSave(){
+  if(!tplEditing) return;
+  const name = document.getElementById('tpl-name').value.trim();
+  if(!name){ toast('템플릿 이름을 입력해 주세요.'); document.getElementById('tpl-name').focus(); return; }
+  const tpl = { id: tplEditing.id || '', emoji: document.getElementById('tpl-emoji').value.trim(), name, html: rteValue('tpl-body') };
+  const btn = document.getElementById('tpl-save'); btn.disabled = true; btn.textContent = '저장 중…';
+  try{
+    const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({ action:'saveTemplate', user:me, tpl }) });
+    const j = await res.json(); if(j.ok === false) throw new Error(j.error);
+    const saved = j.tpl;
+    const k = TEMPLATES.findIndex(x=>x.id===saved.id);
+    if(k>=0) TEMPLATES[k] = saved; else TEMPLATES.push(saved);
+    tplEditing.dirty = false;
+    tplEdit(saved.id, undefined, true);
+    toast(`‘${name}’ 템플릿을 저장했어요.`);
+  }catch(e){ toast('템플릿을 저장하지 못했어요: ' + e.message, 5000); btn.disabled = false; btn.textContent = '템플릿 저장'; }
+}
+async function tplDelete(id){
+  const t = TEMPLATES.find(x=>x.id===id); if(!t) return;
+  if(!confirm(`‘${t.name}’ 템플릿을 삭제할까요? 팀 모두의 목록에서 사라져요. (이미 메모에 넣은 내용은 그대로예요)`)) return;
+  try{
+    const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({ action:'deleteTemplate', user:me, id }) });
+    const j = await res.json(); if(j.ok === false) throw new Error(j.error);
+    TEMPLATES = TEMPLATES.filter(x=>x.id!==id);
+    tplEditing = null;
+    tplEdit((tplSorted()[0]||{}).id || null, undefined, true);
+    toast(`‘${t.name}’ 템플릿을 삭제했어요.`);
+  }catch(e){ toast('삭제하지 못했어요: ' + e.message, 5000); }
+}
+document.addEventListener('keydown', e=>{
+  const dlg = document.getElementById('tpl-dlg');
+  if(!dlg || !dlg.classList.contains('on')) return;
+  if(e.key==='Escape' && !document.getElementById('mention-pop')){ e.preventDefault(); e.stopPropagation(); closeTplDlg(); }
+  if((e.ctrlKey||e.metaKey) && e.key==='s'){ e.preventDefault(); tplSave(); }
+}, true);
+
 // ── 메모 서식 편집기 ──
 // 메모는 HTML로 저장. 예전 일반 텍스트 메모는 줄바꿈을 살려서 보여 줌
 const RTE_PLACEHOLDER_TIP = '@로 팀원을 부르면 알림이 가요';
@@ -2387,7 +2657,7 @@ function sanitizeMemo(html){
   const box = document.createElement('div'); walk(tpl.content, box);
   return box.innerHTML;
 }
-function rteHtml(id, value, placeholder, readonly){
+function rteHtml(id, value, placeholder, readonly, opts){
   const pop = (cmd, list, label) => `<div class="rte-pop hidden" data-pop="${cmd}" role="menu" aria-label="${label}">${list.map(([n,c])=>
     `<button type="button" data-cmd="${cmd}" data-val="${c}" title="${n}" aria-label="${label} ${n}" style="${c?`background:${c}`:''}" class="${c?'':'none'}">${c?'':'✕'}</button>`).join('')}</div>`;
   return `<div class="rte ${readonly?'ro':''}" data-rte="${id}">
@@ -2408,6 +2678,8 @@ function rteHtml(id, value, placeholder, readonly){
       <button type="button" data-cmd="insertUnorderedList" title="글머리 목록" aria-label="글머리 목록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></button>
       <button type="button" data-cmd="insertOrderedList" title="번호 목록" aria-label="번호 목록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5l1.5-1v5M3.5 13.5c0-1 2.5-1.2 2.5.2 0 1-2.5 2-2.5 3.3h2.6" stroke-width="1.4"/></svg></button>
       <button type="button" data-cmd="createLink" title="링크" aria-label="링크 넣기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+      ${opts&&opts.noTpl?'':`<span class="rte-sep"></span>
+      <button type="button" class="rte-tpl" data-tpl="1" title="메모 템플릿 불러오기" aria-label="메모 템플릿 불러오기" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>템플릿</span></button>`}
     </div>`}
   </div>`;
 }
