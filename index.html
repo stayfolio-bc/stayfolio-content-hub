@@ -778,7 +778,7 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .rte{border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;transition:border-color .15s, box-shadow .15s}
 .rte:focus-within{border-color:#2563EB;box-shadow:0 0 0 3px #E8EFFE}
 .rte-area{min-height:200px;max-height:560px;height:220px;resize:vertical;overflow:auto;padding:12px 14px;font-size:13.5px;line-height:1.65;outline:none;word-break:keep-all;overflow-wrap:anywhere}
-#own-dlg .rte-area{height:160px;min-height:140px}
+#own-dlg .rte-area{height:clamp(220px, calc(90vh - 560px), 560px);min-height:200px}   /* 자체 콘텐츠 메모: 편집 도구까지 한 화면에 보이는 선에서 최대한 크게 */
 .rte.ro .rte-area{height:auto;min-height:72px;resize:none;background:var(--paper);border-radius:10px}
 .rte-area:empty::before{content:attr(data-ph);color:var(--faint);pointer-events:none}
 .rte-area ul,.rte-area ol,.rte-view ul,.rte-view ol{padding-left:22px;margin:4px 0}
