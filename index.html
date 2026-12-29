@@ -571,6 +571,34 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .mention-pop button small{color:var(--faint);font-size:11px;margin-left:auto}
 .mention-pop .a{width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .rte-area a{cursor:pointer}
+/* 발행 캘린더 보기 탭 */
+.cv-bar{position:relative;display:flex;align-items:center;gap:12px;padding:8px 14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cv-tabs{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+.cv-tab{display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:8px 10px 9px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;font-family:inherit}
+.cv-tab:hover{background:var(--sunk);color:var(--ink)}
+.cv-tab.on{color:var(--ink);font-weight:700;border-bottom-color:#2563EB}
+.cv-tab .ic{font-size:14px}
+.cv-tab .more{margin-left:2px;padding:0 5px;border-radius:5px;color:var(--faint);font-weight:700;line-height:1.2}
+.cv-tab .more:hover{background:#E2E8F0;color:var(--ink)}
+.cv-add{border:none;background:none;color:var(--faint);font-size:12.5px;padding:8px 10px;cursor:pointer;white-space:nowrap;border-radius:8px}
+.cv-add:hover{background:var(--sunk);color:#2563EB}
+.cv-right{display:flex;align-items:center;gap:6px;padding-bottom:6px;flex-wrap:wrap}
+.cv-dirty{font-size:12px;color:#B45309;background:#FEF3C7;border-radius:999px;padding:3px 9px;font-weight:600}
+.cv-sum{font-size:12px;color:var(--faint);max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-menu{position:absolute;z-index:40;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(15,30,61,.16);padding:6px;width:210px}
+.cv-menu.hidden{display:none}
+.cv-menu button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:7px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.cv-menu button:hover{background:var(--sunk)}
+.cv-menu .del{color:#DC2626}
+#cv-dlg{width:min(460px,94vw)}
+#cv-overlay{z-index:64}
+.cv-icons{display:flex;flex-wrap:wrap;gap:6px}
+.cv-icons button{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:17px;cursor:pointer}
+.cv-icons button.on{border-color:#2563EB;box-shadow:0 0 0 3px #E8EFFE}
+.cv-cfg{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#F8FAFD;display:flex;flex-direction:column;gap:3px}
+.cv-cfg b{font-size:12px;color:var(--muted)}
+.cv-cfg span{font-size:13px}
+.cv-note{font-size:11.5px;color:var(--faint);margin:0;line-height:1.6}
 /* 유저 사진 수급 가이드 */
 .nav-lock{margin-left:auto;font-size:11px;opacity:.6}
 .ugc{max-width:1280px}
@@ -1090,6 +1118,7 @@ tbody tr:hover td{background:#F8FAFD}
       <section class="view" id="v-calendar">
        <div class="cal-wrap">
         <div class="block cal-block">
+          <div class="cv-bar" id="cv-bar" role="tablist" aria-label="저장한 보기"></div>
           <div class="block-head cal-sticky1">
             <div class="cal-head">
               <button class="btn sm" id="cal-prev" onclick="moveMonth(-1)" aria-label="이전 달">‹</button>
@@ -1185,6 +1214,13 @@ tbody tr:hover td{background:#F8FAFD}
 <div class="own-dlg acc-dlg" id="acc-dlg" role="dialog" aria-modal="true" aria-labelledby="acc-title">
   <div class="own-head"><div><h3 id="acc-title">가이드 접근 권한</h3><p class="tpl-sub">권한이 있는 팀원만 왼쪽 메뉴에서 이 탭을 볼 수 있어요</p></div><button class="btn ghost sm" onclick="closeAccessDlg()" aria-label="닫기">✕</button></div>
   <div class="own-body" id="acc-body"></div>
+</div>
+<!-- 발행 캘린더 보기 저장 -->
+<div class="overlay" id="cv-overlay" onclick="closeViewDlg()"></div>
+<div class="own-dlg cv-dlg" id="cv-dlg" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+  <div class="own-head"><h3 id="cv-title">보기 저장</h3><button class="btn ghost sm" onclick="closeViewDlg()" aria-label="닫기">✕</button></div>
+  <div class="own-body" id="cv-body"></div>
+  <div class="own-foot"><span class="msg" id="cv-msg"></span><button class="btn" onclick="closeViewDlg()">취소</button><button class="btn primary" id="cv-save" onclick="saveViewDlg()">저장</button></div>
 </div>
 <!-- 메모 템플릿 관리 -->
 <div class="overlay" id="tpl-overlay" onclick="closeTplDlg()"></div>
@@ -1494,6 +1530,8 @@ function applyData(j){
   MEMBER_COLORS = j.memberColors || {};
   GUIDE_MEMBERS = j.guideMembers || j.members || [];
   TEMPLATES = j.templates || [];
+  CAL_VIEWS = j.calViews || [];
+  if(!calViewsReady){ calViewsReady = true; initCalView(); } else renderViewBar();
   ALL = [ ...(j.data||[]).map(fromV2), ...(j.legacy||[]).map(fromLegacy) ];
   OWN = (j.own||[]).map(fromOwn);
   SHEET_GIDS = j.sheet || {};
@@ -2175,6 +2213,159 @@ function setCalMode(m){
   renderCalendar();
 }
 
+// ══════════════════════════════════════
+//  발행 캘린더 '보기' (노션 보기처럼 필터 조합 저장 · 팀 공용)
+// ══════════════════════════════════════
+let CAL_VIEWS = [], calViewsReady = false, calViewId = '';
+const CV_ICONS = ['📅','🗓️','📸','🎬','🧵','✉️','📝','🇯🇵','🌏','🎁','⭐','🔥','👤','📌'];
+const CV_DEFAULT = { mode:'grid', span:1, owner:'', places:[], cat:'', req:'', q:'', group:'' };
+function calState(){
+  return { mode: calMode, span: calSpan, owner: val('c-owner'), places: PLACEMENTS.filter(p=>calPlaces.has(p)),
+    cat: val('c-cat'), req: val('c-req'), q: (document.getElementById('c-q')||{}).value || '', group: calGroup };
+}
+const cvNorm = c => JSON.stringify({ ...CV_DEFAULT, ...(c||{}), places: [...((c&&c.places)||[])].sort() });
+function cvSetSelect(id, v){
+  const el = document.getElementById(id); if(!el) return;
+  if(v && ![...el.options].some(o=>o.value===v)){ const o = document.createElement('option'); o.value = v; o.textContent = v; el.appendChild(o); }
+  el.value = v || '';
+}
+function applyCalView(id, quiet){
+  const v = id ? CAL_VIEWS.find(x=>x.id===id) : null;
+  if(id && !v) id = '';
+  const c = { ...CV_DEFAULT, ...(v ? v.cfg : {}) };
+  calViewId = id || '';
+  try{ localStorage.setItem('hub_cal_view', calViewId); }catch(e){}
+  cvSetSelect('c-owner', c.owner); cvSetSelect('c-cat', c.cat); cvSetSelect('c-req', c.req);
+  const q = document.getElementById('c-q'); if(q) q.value = c.q || '';
+  calPlaces.clear(); (c.places||[]).forEach(p=>calPlaces.add(p)); renderPlaceMs();
+  calGroup = c.group || '';
+  if(!v){ renderPlaceMs(); if(view==='calendar') renderCalendar(); renderViewBar(); if(!quiet) toast('전체 캘린더로 돌아왔어요.'); return; }   // 기본 보기는 필터만 초기화, 보기 방식은 유지
+  calSpan = c.span===2 ? 2 : 1; try{ localStorage.setItem('hub_cal_span', String(calSpan)); }catch(e){}
+  if(c.mode==='week' && calMode!=='week'){ calMode = 'grid'; setCalMode('week'); }
+  else { calMode = ['grid','week','list'].includes(c.mode) ? c.mode : 'grid'; try{ localStorage.setItem('hub_cal_mode', calMode); }catch(e){} if(view==='calendar') renderCalendar(); }
+  renderViewBar();
+  if(!quiet && v) toast(`‘${v.name}’ 보기로 바꿨어요.`);
+}
+function initCalView(){
+  let id = ''; try{ id = localStorage.getItem('hub_cal_view') || ''; }catch(e){}
+  if(id && CAL_VIEWS.some(v=>v.id===id)) applyCalView(id, true);
+  else { calViewId = ''; renderViewBar(); }
+}
+function cvDirty(){
+  const v = CAL_VIEWS.find(x=>x.id===calViewId);
+  // 기본 보기(전체 캘린더)는 월간·주간 전환만으로는 '변경됨'으로 보지 않음
+  if(!v){ const c = calState(); return cvNorm({ ...c, mode:'grid', span:1 }) !== cvNorm(CV_DEFAULT); }
+  return cvNorm(calState()) !== cvNorm(v.cfg);
+}
+function cvSummary(c){
+  c = { ...CV_DEFAULT, ...(c||{}) };
+  const parts = [{grid:'월간',week:c.span===2?'주간(2주)':'주간(1주)',list:'리스트'}[c.mode] || '월간'];
+  if(c.group){ const g = CH_GROUPS.find(x=>x.cls===c.group); parts.push((g ? g.label : c.group) + ' 채널'); }
+  if(c.places && c.places.length) parts.push(c.places.length > 2 ? `${c.places.slice(0,2).join('·')} 외 ${c.places.length-2}` : c.places.join('·'));
+  if(c.owner) parts.push('담당 ' + c.owner);
+  if(c.cat) parts.push(c.cat);
+  if(c.req) parts.push('요청자 ' + c.req);
+  if(c.q) parts.push(`‘${c.q}’ 검색`);
+  return parts.join(' · ');
+}
+function renderViewBar(){
+  const bar = document.getElementById('cv-bar'); if(!bar) return;
+  const dirty = cvDirty(), active = CAL_VIEWS.find(x=>x.id===calViewId);
+  const tab = (id, icon, name, title) => `<button type="button" role="tab" class="cv-tab ${calViewId===id?'on':''}" data-id="${esc(id)}" aria-selected="${calViewId===id}" title="${esc(title)}"><span class="ic">${esc(icon)}</span><span class="nm">${esc(name)}</span>${calViewId===id && id && canEdit() ? `<span class="more" data-menu="${esc(id)}" role="button" aria-label="${esc(name)} 보기 메뉴">⋯</span>` : ''}</button>`;
+  bar.innerHTML = `<div class="cv-tabs">${tab('', '🗂️', '전체 캘린더', '필터 없는 기본 보기')}${CAL_VIEWS.map(v=>tab(v.id, v.icon||'📅', v.name, cvSummary(v.cfg) + (v.updatedBy ? ` · ${v.updatedBy} 수정` : ''))).join('')}
+    ${canEdit() ? `<button type="button" class="cv-add" onclick="openViewDlg()" title="지금 필터를 새 보기로 저장">＋ 보기 추가</button>` : ''}</div>
+    <div class="cv-right">${dirty ? `<span class="cv-dirty">필터 변경됨</span>
+      ${active && canEdit() ? `<button type="button" class="btn sm" onclick="updateCalView('${esc(active.id)}')">‘${esc(active.name)}’에 저장</button>` : ''}
+      ${canEdit() ? `<button type="button" class="btn sm primary" onclick="openViewDlg()">새 보기로 저장</button>` : ''}
+      <button type="button" class="btn ghost sm" onclick="applyCalView(calViewId, true)">되돌리기</button>` : (active ? `<span class="cv-sum">${esc(cvSummary(active.cfg))}</span>` : '')}</div>
+    <div class="cv-menu hidden" id="cv-menu" role="menu"></div>`;
+}
+function cvMenu(id, anchor){
+  const m = document.getElementById('cv-menu'), v = CAL_VIEWS.find(x=>x.id===id); if(!v) return;
+  const i = CAL_VIEWS.indexOf(v);
+  m.innerHTML = `<button type="button" onclick="openViewDlg('${esc(id)}')">✎ 이름·아이콘 바꾸기</button>
+    <button type="button" onclick="updateCalView('${esc(id)}')">⤓ 지금 필터로 덮어쓰기</button>
+    <button type="button" onclick="dupCalView('${esc(id)}')">⧉ 복제</button>
+    ${i>0?`<button type="button" onclick="moveCalView('${esc(id)}',-1)">← 왼쪽으로 옮기기</button>`:''}
+    ${i<CAL_VIEWS.length-1?`<button type="button" onclick="moveCalView('${esc(id)}',1)">→ 오른쪽으로 옮기기</button>`:''}
+    <button type="button" class="del" onclick="deleteCalView('${esc(id)}')">🗑 보기 삭제</button>`;
+  const r = anchor.getBoundingClientRect(), br = document.getElementById('cv-bar').getBoundingClientRect();
+  m.style.left = Math.min(r.left - br.left, br.width - 220) + 'px'; m.style.top = (r.bottom - br.top + 6) + 'px';
+  m.classList.remove('hidden');
+}
+async function cvApi(op, extra){
+  const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({ action:'calView', op, user:me, ...(extra||{}) }) });
+  const j = await res.json(); if(j.ok === false) throw new Error(j.error); if(j.views) CAL_VIEWS = j.views; return j;
+}
+let cvEditing = null, cvIcon = '📅';
+function openViewDlg(id){
+  document.getElementById('cv-menu') && document.getElementById('cv-menu').classList.add('hidden');
+  const v = id ? CAL_VIEWS.find(x=>x.id===id) : null;
+  cvEditing = v ? v.id : null; cvIcon = v ? (v.icon||'📅') : '📅';
+  const cfg = v ? v.cfg : calState();
+  document.getElementById('cv-title').textContent = v ? '보기 이름·아이콘 바꾸기' : '새 보기로 저장';
+  document.getElementById('cv-msg').textContent = ''; document.getElementById('cv-msg').className = 'msg';
+  document.getElementById('cv-body').innerHTML = `
+    <div class="f"><label for="cv-name">보기 이름</label><input id="cv-name" maxlength="30" value="${esc(v ? v.name : '')}" placeholder="예: JP · 내 담당 · 이번 주"></div>
+    <div class="f"><label>아이콘</label><div class="cv-icons">${CV_ICONS.map(ic=>`<button type="button" class="${ic===cvIcon?'on':''}" data-ic="${ic}">${ic}</button>`).join('')}</div></div>
+    <div class="cv-cfg"><b>${v ? '저장된 조건' : '지금 필터 조건'}</b><span>${esc(cvSummary(cfg))}</span></div>
+    <p class="cv-note">저장한 보기는 팀원 모두의 발행 캘린더 위쪽 탭에 보여요. 날짜(보고 있는 달·주)는 저장되지 않아요.</p>`;
+  document.getElementById('cv-overlay').classList.add('on'); document.getElementById('cv-dlg').classList.add('on');
+  setTimeout(()=>document.getElementById('cv-name').focus(), 30);
+}
+function closeViewDlg(){ document.getElementById('cv-overlay').classList.remove('on'); document.getElementById('cv-dlg').classList.remove('on'); cvEditing = null; }
+async function saveViewDlg(){
+  const name = document.getElementById('cv-name').value.trim();
+  if(!name){ const m = document.getElementById('cv-msg'); m.textContent = '보기 이름을 입력해 주세요.'; m.className = 'msg err'; return; }
+  const old = cvEditing ? CAL_VIEWS.find(x=>x.id===cvEditing) : null;
+  const view = { id: cvEditing || '', name, icon: cvIcon, cfg: old ? old.cfg : calState() };
+  const btn = document.getElementById('cv-save'); btn.disabled = true; btn.textContent = '저장 중…';
+  try{
+    const j = await cvApi('save', { view });
+    closeViewDlg();
+    if(!old && j.id) calViewId = j.id;
+    applyCalView(calViewId, true);
+    toast(old ? '보기를 바꿨어요.' : `‘${name}’ 보기를 저장했어요. 팀원 모두에게 보여요.`);
+  }catch(e){ const m = document.getElementById('cv-msg'); m.textContent = '저장하지 못했어요: ' + e.message; m.className = 'msg err'; }
+  btn.disabled = false; btn.textContent = '저장';
+}
+async function updateCalView(id){
+  const v = CAL_VIEWS.find(x=>x.id===id); if(!v) return;
+  document.getElementById('cv-menu').classList.add('hidden');
+  try{ await cvApi('save', { view:{ id, name:v.name, icon:v.icon, cfg: calState() } }); calViewId = id; renderViewBar(); toast(`‘${v.name}’ 보기를 지금 필터로 저장했어요.`); }
+  catch(e){ toast('저장하지 못했어요: ' + e.message, 5000); }
+}
+async function dupCalView(id){
+  const v = CAL_VIEWS.find(x=>x.id===id); if(!v) return;
+  try{ const j = await cvApi('save', { view:{ name: v.name + ' 복사본', icon: v.icon, cfg: v.cfg } }); if(j.id) applyCalView(j.id, true); toast('보기를 복제했어요.'); }
+  catch(e){ toast('복제하지 못했어요: ' + e.message, 5000); }
+}
+async function moveCalView(id, d){
+  const i = CAL_VIEWS.findIndex(x=>x.id===id), j = i + d; if(i<0 || j<0 || j>=CAL_VIEWS.length) return;
+  [CAL_VIEWS[i], CAL_VIEWS[j]] = [CAL_VIEWS[j], CAL_VIEWS[i]]; renderViewBar();
+  try{ await cvApi('order', { ids: CAL_VIEWS.map(x=>x.id) }); }catch(e){ toast('순서를 저장하지 못했어요: ' + e.message, 5000); }
+}
+async function deleteCalView(id){
+  const v = CAL_VIEWS.find(x=>x.id===id); if(!v) return;
+  if(!confirm(`‘${v.name}’ 보기를 삭제할까요? 팀원 모두의 탭에서 사라져요.`)) return;
+  try{ await cvApi('delete', { id }); applyCalView('', true); toast('보기를 삭제했어요.'); }
+  catch(e){ toast('삭제하지 못했어요: ' + e.message, 5000); }
+}
+document.addEventListener('click', e=>{
+  const more = e.target.closest && e.target.closest('#cv-bar [data-menu]');
+  if(more){ e.stopPropagation(); const m = document.getElementById('cv-menu'); if(m.classList.contains('hidden')) cvMenu(more.dataset.menu, more); else m.classList.add('hidden'); return; }
+  const t = e.target.closest && e.target.closest('#cv-bar .cv-tab');
+  if(t){ if(t.dataset.id!==calViewId || cvDirty()) applyCalView(t.dataset.id); return; }
+  const ic = e.target.closest && e.target.closest('.cv-icons button');
+  if(ic){ cvIcon = ic.dataset.ic; document.querySelectorAll('.cv-icons button').forEach(b=>b.classList.toggle('on', b===ic)); return; }
+  const m = document.getElementById('cv-menu');
+  if(m && !m.classList.contains('hidden') && !e.target.closest('#cv-menu')) m.classList.add('hidden');
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && e.target.id==='cv-name'){ e.preventDefault(); saveViewDlg(); }
+  if(e.key==='Escape' && document.getElementById('cv-dlg').classList.contains('on')){ e.stopPropagation(); closeViewDlg(); }
+}, true);
+
 function measureCalSticky(){
   const b = document.querySelector('.cal-block'); if(!b) return;
   const h1 = b.querySelector('.cal-sticky1').offsetHeight, h2 = b.querySelector('.cal-sticky2').offsetHeight;
@@ -2183,6 +2374,7 @@ function measureCalSticky(){
 if(window.ResizeObserver){ const ro = new ResizeObserver(()=>measureCalSticky()); requestAnimationFrame(()=>{ const b = document.querySelector('.cal-block'); if(b){ ro.observe(b.querySelector('.cal-sticky1')); ro.observe(b.querySelector('.cal-sticky2')); } }); }
 function renderCalendar(){
   requestAnimationFrame(measureCalSticky);
+  if(calViewsReady) renderViewBar();
   const wk = calMode==='week';
   document.getElementById('cal-title').textContent = wk ? weekTitle() : `${calY}년 ${calM+1}월`;
   document.getElementById('cal-title').classList.toggle('wk', wk);
@@ -2974,7 +3166,13 @@ function tplInsert(atEnd){
   if(!tplPick) return;
   const t = TEMPLATES.find(x=>x.id===tplPick.sel); if(!t) return;
   const { area, range } = tplPick;
-  const html = memoHtml(t.html);
+  // 맨 위에 '이모지 + 템플릿 제목' 줄 자동 첨부 (템플릿 첫 줄이 이미 제목이면 생략)
+  const body = memoHtml(t.html);
+  const tmp = document.createElement('div'); tmp.innerHTML = body;
+  const firstLine = (tmp.firstChild && (tmp.firstChild.textContent || '')).replace(/\s+/g,' ').trim();
+  const titleText = `${t.emoji ? t.emoji + ' ' : ''}${t.name}`;
+  const hasTitle = firstLine && normName(firstLine).includes(normName(t.name));
+  const html = (hasTitle ? '' : `<div><b style="font-size:large">${esc(titleText)}</b></div>`) + body;
   area.focus();
   const sel = window.getSelection(); sel.removeAllRanges();
   let r = (!atEnd && range) ? range : null;
