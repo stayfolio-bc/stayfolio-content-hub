@@ -679,7 +679,7 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .rte-bar .rte-tpl{width:auto;padding:0 9px;gap:5px;color:#2563EB;background:#E8EFFE;font-weight:600;font-size:12.5px}
 .rte-bar .rte-tpl svg{width:15px;height:15px}
 .rte-bar .rte-tpl:hover{background:#DBE6FE;color:#1D4ED8}
-.tp-pop{position:fixed;z-index:300;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(15,30,61,.22);display:grid;grid-template-columns:260px 1fr;overflow:hidden;height:min(440px,70vh)}
+.tp-pop{position:fixed;z-index:300;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(15,30,61,.22);display:grid;grid-template-columns:minmax(240px,32%) 1fr;overflow:hidden;height:min(440px,70vh)}
 .tp-pop.empty{display:block;height:auto}
 .tp-l{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 .tp-s{margin:10px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 9px;color:var(--faint)}
@@ -697,7 +697,7 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .tp-f button{display:block;width:100%;text-align:left;border:none;background:none;padding:7px 9px;font-size:12.5px;color:#2563EB;border-radius:7px;cursor:pointer;font-family:inherit}
 .tp-f button:hover{background:#E8EFFE}
 .tp-r{display:flex;flex-direction:column;min-height:0;min-width:0}
-.tp-pv{flex:1;padding:14px 18px;font-size:12.5px;line-height:1.7;color:#334155;background:#FBFCFE;overflow:auto;overflow-wrap:anywhere}
+.tp-pv{flex:1;padding:16px 20px;font-size:13px;line-height:1.7;color:#334155;background:#FBFCFE;overflow:auto;overflow-wrap:anywhere}
 .tp-pv .lb{font-size:11px;color:var(--faint);font-weight:600;margin-bottom:6px}
 .tp-pv .tp-title{display:flex;gap:6px;font-weight:700;font-size:14px;color:var(--ink);margin-bottom:6px}
 .tp-act{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line)}
@@ -2922,11 +2922,21 @@ function openTplPicker(rte, btn){
   const pop = document.createElement('div'); pop.id = 'tpl-pop'; pop.className = 'tp-pop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','메모 템플릿');
   document.body.appendChild(pop);
   renderTplPicker();
-  const r = btn.getBoundingClientRect(), w = Math.min(TEMPLATES.length ? 640 : 440, window.innerWidth - 24);
-  pop.style.width = w + 'px';
-  pop.style.left = Math.max(12, Math.min(r.right - w, window.innerWidth - w - 12)) + 'px';
-  const h = pop.offsetHeight;
-  pop.style.top = (r.top - h - 8 > 12 ? r.top - h - 8 : Math.min(r.bottom + 8, window.innerHeight - h - 12)) + 'px';
+  // 메모 칸(편집기) 너비에 맞춰, 편집 도구 바로 위에 크게 열기
+  const box = rte.getBoundingClientRect(), r = btn.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+  const w = Math.min(Math.max(box.width, TEMPLATES.length ? 680 : 480), 980, vw - 24);
+  const left = Math.max(12, Math.min(box.right - w, vw - w - 12));
+  pop.style.width = w + 'px'; pop.style.left = left + 'px';
+  if(TEMPLATES.length){
+    const bar = rte.querySelector('.rte-bar').getBoundingClientRect();
+    const above = bar.top - 8 - 12, below = vh - bar.bottom - 8 - 12;
+    const h = Math.max(320, Math.min(600, Math.max(above, below)));
+    pop.style.height = h + 'px';
+    pop.style.top = (above >= below ? Math.max(12, bar.top - 8 - h) : bar.bottom + 8) + 'px';
+  } else {
+    const h = pop.offsetHeight;
+    pop.style.top = (r.top - h - 8 > 12 ? r.top - h - 8 : Math.min(r.bottom + 8, vh - h - 12)) + 'px';
+  }
   const q = pop.querySelector('.tp-q'); if(q) q.focus();
 }
 function closeTplPicker(){ const p = document.getElementById('tpl-pop'); if(p) p.remove(); tplPick = null; }
@@ -3274,6 +3284,13 @@ function rteFixTodo(area){
     if(u.tagName==='UL') u.classList.add('todo');
   });
   area.querySelectorAll('ul.todo > li:not([data-checked])').forEach(li=>li.setAttribute('data-checked','false'));
+  // 한 단계 올린 뒤 항목 맨 앞에 남는 빈 줄바꿈 정리
+  area.querySelectorAll('li').forEach(li=>{
+    const f = li.firstChild;
+    if(f && f.nodeName==='BR' && f.nextSibling && !(f.nextSibling.nodeType===1 && /^(UL|OL)$/.test(f.nextSibling.tagName))){
+      rteKeepCaret(()=>f.remove());
+    }
+  });
 }
 // 커서가 있는 '한 줄'(줄바꿈 <br>로 나뉜 줄 포함) 찾기
 function rteLine(area){
@@ -3292,6 +3309,42 @@ function rteLine(area){
   }
   return { block, first, last, prevBr: first && first.previousSibling && first.previousSibling.nodeName==='BR' ? first.previousSibling : null,
            nextBr: last && last.nextSibling && last.nextSibling.nodeName==='BR' ? last.nextSibling : null };
+}
+function rteLiEmpty(li){
+  // 하위 목록을 뺀 이 항목 자체 글자가 없는지
+  const c = li.cloneNode(true); c.querySelectorAll('ul,ol').forEach(x=>x.remove());
+  return !c.textContent.replace(/\u00a0|\u200b/g,'').trim() && !c.querySelector('img,.mt-chip');
+}
+function rteLiDepth(li){
+  let d = 0, el = li.parentElement;
+  while(el && !el.classList.contains('rte-area')){ el = el.parentElement; if(el && /^(UL|OL|LI)$/.test(el.tagName) && el.closest('.rte-area')) { if(el.tagName!=='LI') d++; } }
+  return d;
+}
+function rteAtLiStart(li){
+  const sel = window.getSelection(); if(!sel.rangeCount) return false;
+  const r = document.createRange(); r.setStart(li, 0); r.setEnd(sel.anchorNode, sel.anchorOffset);
+  if(r.toString().replace(/\u200b/g,'').length) return false;
+  const frag = r.cloneContents(); return !frag.querySelector('br,img,.mt-chip');
+}
+// 목록 항목 하나를 일반 줄(<div>)로 바꿈. 위·아래 항목은 그대로 목록으로 남김
+function rteLiToLine(area, li){
+  const list = li.parentElement;
+  const div = document.createElement('div');
+  const sub = [...li.children].filter(c=>/^(UL|OL)$/.test(c.tagName));
+  let n = li.firstChild; while(n){ const nx = n.nextSibling; if(!sub.includes(n)) div.appendChild(n); n = nx; }
+  if(!div.childNodes.length) div.appendChild(document.createElement('br'));
+  // 이 항목 아래 항목들은 새 목록으로 분리
+  const rest = list.cloneNode(false);
+  let m = li.nextSibling; while(m){ const nx = m.nextSibling; rest.appendChild(m); m = nx; }
+  sub.forEach(x=>rest.insertBefore(x, rest.firstChild));
+  list.after(div);
+  if(rest.childNodes.length) div.after(rest);
+  li.remove();
+  if(!list.children.length) list.remove();
+  const sel = window.getSelection(), c = document.createRange();
+  const first = div.firstChild;
+  if(first && first.nodeType===3) c.setStart(first, 0); else c.setStart(div, 0);
+  c.collapse(true); sel.removeAllRanges(); sel.addRange(c);
 }
 function rteKeepCaret(fn){
   const sel = window.getSelection(), n = sel.anchorNode, o = sel.anchorOffset;
@@ -3385,15 +3438,26 @@ document.addEventListener('keydown', e=>{
     document.execCommand(e.shiftKey ? 'outdent' : 'indent');
     rteFixTodo(area);
     area.dispatchEvent(new Event('input', { bubbles:true }));
-  } else if(e.key==='Enter' && !e.shiftKey){
+  } else if(e.key==='Enter' && !e.shiftKey && !e.isComposing){
     const li = rteCurLi(area);
-    if(li && li.parentElement.classList.contains('todo')) setTimeout(()=>{ const n = rteCurLi(area); if(n && n!==li && n.parentElement.classList.contains('todo')) n.setAttribute('data-checked','false'); rteFixTodo(area); }, 0);
-  } else if(e.key==='Backspace'){
-    // 빈 체크박스 줄 맨 앞에서 지우면 일반 줄로
-    const li = rteCurLi(area), sel = window.getSelection();
-    if(li && li.parentElement.classList.contains('todo') && sel.isCollapsed && !li.textContent && !li.querySelector('ul,ol')){
-      e.preventDefault(); document.execCommand('insertUnorderedList'); area.dispatchEvent(new Event('input', { bubbles:true }));
+    if(!li) return;
+    // 빈 항목에서 엔터: 하위 항목이면 한 단계 위로, 맨 위 단계면 목록 끝내고 일반 줄로
+    if(rteLiEmpty(li)){
+      e.preventDefault();
+      if(rteLiDepth(li) > 0){ document.execCommand('outdent'); rteFixTodo(area); }
+      else rteLiToLine(area, li);
+      area.dispatchEvent(new Event('input', { bubbles:true }));
+      return;
     }
+    if(li.parentElement.classList.contains('todo')) setTimeout(()=>{ const n = rteCurLi(area); if(n && n!==li && n.parentElement.classList.contains('todo')) n.setAttribute('data-checked','false'); rteFixTodo(area); }, 0);
+  } else if(e.key==='Backspace' && !e.isComposing){
+    // 항목 맨 앞에서 백스페이스: 하위 항목이면 한 단계 위로, 맨 위 단계면 글머리·체크박스만 떼고 글은 그대로
+    const li = rteCurLi(area), sel = window.getSelection();
+    if(!li || !sel.isCollapsed || !rteAtLiStart(li)) return;
+    e.preventDefault();
+    if(rteLiDepth(li) > 0){ document.execCommand('outdent'); rteFixTodo(area); }
+    else rteLiToLine(area, li);
+    area.dispatchEvent(new Event('input', { bubbles:true }));
   }
 });
 // 체크박스 누르면 체크/해제 (편집할 수 있는 메모에서만)
