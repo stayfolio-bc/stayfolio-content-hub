@@ -719,6 +719,8 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .acc-add .ck{font-size:12px;color:#475569;display:flex;gap:5px;align-items:center}
 .acc-note{font-size:11.5px;color:var(--faint);line-height:1.6;margin:0}
 @media (max-width:900px){ .ugc-stats{grid-template-columns:repeat(2,1fr)} .dm-grid{grid-template-columns:1fr} }
+@keyframes titleFlash{0%{background:#E8EFFE;border-color:#2563EB}100%{background:#fff}}
+#o-title.flash{animation:titleFlash 1.4s ease-out}
 /* 메모 템플릿 */
 .rte-bar .rte-tpl{width:auto;padding:0 9px;gap:5px;color:#2563EB;background:#E8EFFE;font-weight:600;font-size:12.5px}
 .rte-bar .rte-tpl svg{width:15px;height:15px}
@@ -3189,7 +3191,21 @@ function tplInsert(atEnd){
   const firstLine = (tmp.firstChild && (tmp.firstChild.textContent || '')).replace(/\s+/g,' ').trim();
   const titleText = `${t.emoji ? t.emoji + ' ' : ''}${t.name}`;
   const hasTitle = firstLine && normName(firstLine).includes(normName(t.name));
-  const html = (hasTitle ? '' : `<div><b style="font-size:large">${esc(titleText)}</b></div>`) + body;
+  // 자체 콘텐츠 창: 노션처럼 '제목' 칸에 이모지 + 템플릿 제목을 넣고, 메모에는 내용만
+  const titleInput = area.id==='o-memo' ? document.getElementById('o-title') : null;
+  let filledTitle = '';
+  if(titleInput && !titleInput.disabled){
+    const cur = titleInput.value.trim();
+    const hasEmoji = /^(\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])/u.test(cur);
+    if(!cur) filledTitle = titleText;
+    else if(t.emoji && !hasEmoji) filledTitle = `${t.emoji} ${cur}`;
+    if(filledTitle){
+      titleInput.value = filledTitle;
+      titleInput.classList.remove('flash'); void titleInput.offsetWidth; titleInput.classList.add('flash');
+      titleInput.dispatchEvent(new Event('input', { bubbles:true }));
+    }
+  }
+  const html = (titleInput || hasTitle ? '' : `<div><b style="font-size:large">${esc(titleText)}</b></div>`) + body;
   area.focus();
   const sel = window.getSelection(); sel.removeAllRanges();
   let r = (!atEnd && range) ? range : null;
@@ -3200,7 +3216,7 @@ function tplInsert(atEnd){
   document.execCommand('insertHTML', false, (atEnd && hasText ? '<div><br></div>' : '') + html);
   rteSaveSel(area);
   closeTplPicker();
-  toast(`‘${t.emoji ? t.emoji + ' ' : ''}${t.name}’ 템플릿을 넣었어요 · 되돌리려면 Ctrl+Z`);
+  toast(filledTitle ? `‘${titleText}’ 템플릿을 넣고 제목도 채웠어요.` : `‘${titleText}’ 템플릿을 넣었어요 · 되돌리려면 Ctrl+Z`);
 }
 function tplFromMemo(){
   const html = tplPick ? rteValue(tplPick.area.id) : '';
