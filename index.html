@@ -229,6 +229,22 @@ tbody tr:last-child td{border-bottom:none}
 .ev .ev-proj{font-weight:600;color:var(--ink);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .ev .ev-meta{display:flex;align-items:center;gap:5px;min-width:0;color:var(--muted);font-size:11px}
 .ev .ev-meta .pl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+/* 카드 속 채널명을 채널 색으로 */
+.ev .ev-meta .pl{font-weight:700;letter-spacing:-.1px}
+.ev.p-ig .ev-meta .pl{color:var(--ch-ig-ink)}
+.ev.p-th .ev-meta .pl{color:var(--ch-th-ink)}
+.ev.p-nl .ev-meta .pl{color:var(--ch-nl-ink)}
+.ev.p-bl .ev-meta .pl{color:var(--ch-bl-ink)}
+.ev.p-yt .ev-meta .pl{color:var(--ch-yt-ink)}
+.ev.done .ev-meta .pl{opacity:.75}
+/* 채널명·시간은 첫 줄에 고정해서 끝까지 보이게. 칸이 좁으면 '노션·자체·완료' 꼬리표를 숨김
+   (완료는 취소선, 노션·자체는 점선 테두리로 이미 구분돼요) */
+.ev{container-type:inline-size}
+.ev .ev-meta{overflow:hidden}
+.ev .ev-meta .pl{flex:0 0 auto;overflow:visible}
+.ev .ev-meta .tm{flex:0 0 auto;white-space:nowrap}
+.ev .ev-meta .done-tag{margin-left:auto}
+@container (max-width: 170px){ .ev .ev-meta .own-tag, .ev .ev-meta .done-tag{display:none} }
 .ev .who{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-weight:600;color:var(--ink)}
 .ev .av{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#fff;flex-shrink:0}
 .ev .av.none{background:var(--faint)}
@@ -2429,10 +2445,11 @@ function renderCalGrid(byDay, wk){
         const who = x.owner || r.owner || '';
         // 캘린더 칸이 좁아 소식지는 위치까지 짧게: "뉴스레터 소식지 상단" → "소식지 상단"
         const pl = x.p + (x.global ? ' · EN/JP' : '');
+        const plShort = String(x.p).replace(/^IG\s+/, '') + (x.global ? ' · EN/JP' : '');   // 'IG 피드' → '피드' (카드 표시용, 핑크색으로 인스타그램 구분)
         return `<div class="ev ${pClass(x.p)} ${x.state==='published'?'done':''} ${r.legacy?'old':''} ${r.own?'own':''}" onclick="openPanel('${esc(r.id)}')"
           ${drag?`draggable="true" data-id="${esc(r.id)}" data-i="${i}"`:''}
           title="${esc(r.project+'\n'+pl+(x.time?' '+x.time:'')+'\n담당 '+(who||'미정')+(r.own?'\n브크팀 자체 콘텐츠':'')+(x.state==='published'?'\n발행완료':''))}">
-          <div class="ev-meta">${r.own?`<span class="own-tag ${r.notion?'nt':''}">${r.notion?'노션':'자체'}</span>`:''}<span class="pl">${esc(pl)}</span>${x.time?`<span class="tm">· ${x.time}</span>`:''}${x.state==='published'?'<span class="done-tag">완료</span>':''}</div>
+          <div class="ev-meta">${r.own?`<span class="own-tag ${r.notion?'nt':''}">${r.notion?'노션':'자체'}</span>`:''}<span class="pl">${esc(plShort)}</span>${x.time?`<span class="tm">· ${x.time}</span>`:''}${x.state==='published'?'<span class="done-tag">완료</span>':''}</div>
           <div class="ev-proj">${hl(r.project)}</div>
           ${wk?`<div class="ev-team">${r.own?(r.notion?'노션 캘린더':'브크팀 자체'):esc([r.team, r.requester].filter(Boolean).join(' · '))}</div>`:''}
           <div class="ev-who">${ownerChip(who)}${x.url&&isUrl(x.url)?`<a class="ev-link" href="${esc(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="배포한 콘텐츠 열기">↗</a>`:''}</div>
