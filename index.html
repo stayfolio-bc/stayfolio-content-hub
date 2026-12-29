@@ -3275,42 +3275,103 @@ function rteFixTodo(area){
   });
   area.querySelectorAll('ul.todo > li:not([data-checked])').forEach(li=>li.setAttribute('data-checked','false'));
 }
+// 커서가 있는 '한 줄'(줄바꿈 <br>로 나뉜 줄 포함) 찾기
+function rteLine(area){
+  const sel = window.getSelection(); if(!sel.rangeCount) return null;
+  let node = sel.anchorNode; if(!node || !area.contains(node)) return null;
+  let el = node.nodeType===1 ? node : node.parentElement;
+  const blockEl = el.closest('li, div, p, h1, h2, h3, h4');
+  const block = blockEl && area.contains(blockEl) && blockEl!==area ? blockEl : area;
+  // block 바로 아래 조상
+  let top = node; while(top.parentNode && top.parentNode!==block) top = top.parentNode;
+  if(top===block) top = block.childNodes[Math.min(sel.anchorOffset, block.childNodes.length-1)] || null;
+  let first = top, last = top;
+  if(top && top.nodeName!=='BR'){
+    while(first.previousSibling && first.previousSibling.nodeName!=='BR' && !/^(DIV|P|UL|OL)$/.test(first.previousSibling.nodeName)) first = first.previousSibling;
+    while(last.nextSibling && last.nextSibling.nodeName!=='BR' && !/^(DIV|P|UL|OL)$/.test(last.nextSibling.nodeName)) last = last.nextSibling;
+  }
+  return { block, first, last, prevBr: first && first.previousSibling && first.previousSibling.nodeName==='BR' ? first.previousSibling : null,
+           nextBr: last && last.nextSibling && last.nextSibling.nodeName==='BR' ? last.nextSibling : null };
+}
+function rteKeepCaret(fn){
+  const sel = window.getSelection(), n = sel.anchorNode, o = sel.anchorOffset;
+  fn();
+  try{ const r = document.createRange(); r.setStart(n, o); r.collapse(true); sel.removeAllRanges(); sel.addRange(r); }catch(e){}
+}
+// 지금 줄을 혼자만의 <div>로 감싸서, 목록 명령이 이 줄에만 적용되게
+function rteIsolateLine(area){
+  const L = rteLine(area); if(!L || !L.first) return;
+  const alone = L.block!==area && L.block.tagName!=='LI' && !L.prevBr && !L.nextBr && L.block.firstChild===L.first && L.block.lastChild===L.last;
+  if(alone || L.block.tagName==='LI') return;
+  rteKeepCaret(()=>{
+    const div = document.createElement('div');
+    L.block.insertBefore(div, L.first);
+    let n = L.first; const stop = L.last.nextSibling;
+    while(n && n!==stop){ const nx = n.nextSibling; div.appendChild(n); n = nx; }
+    if(L.prevBr) L.prevBr.remove();
+    if(L.nextBr) L.nextBr.remove();
+  });
+}
+// 목록 항목 하나만 원하는 종류(todo / 일반 글머리)로 떼어 냄
+function rteSplitLi(li, todo){
+  const ul = li.parentElement; if(!ul || ul.tagName!=='UL') return;
+  if(ul.classList.contains('todo')===todo) return;
+  const items = [...ul.children].filter(c=>c.tagName==='LI');
+  if(items.length===1){ ul.classList.toggle('todo', todo); }
+  else rteKeepCaret(()=>{
+    const mine = document.createElement('ul'); if(todo) mine.className = 'todo';
+    const rest = document.createElement('ul'); if(ul.classList.contains('todo')) rest.className = 'todo';
+    let n = li.nextSibling; while(n){ const nx = n.nextSibling; rest.appendChild(n); n = nx; }
+    ul.after(mine); mine.appendChild(li); if(rest.childNodes.length) mine.after(rest);
+    if(!ul.children.length) ul.remove();
+  });
+  if(todo){ if(!li.hasAttribute('data-checked')) li.setAttribute('data-checked','false'); }
+  else li.removeAttribute('data-checked');
+}
 function rteMakeTodo(area){
   let li = rteCurLi(area);
   if(!li || li.parentElement.tagName!=='UL'){
+    rteIsolateLine(area);
     try{ document.execCommand('styleWithCSS', false, false); }catch(e){}
     document.execCommand('insertUnorderedList');
     li = rteCurLi(area);
+    if(!li) return;
+    rteSplitLi(li, true);
+  } else {
+    // 이미 목록이면 이 항목만 체크박스 ↔ 글머리 전환
+    rteSplitLi(li, !li.parentElement.classList.contains('todo'));
   }
-  if(!li) return;
-  const ul = li.parentElement;
-  if(ul.classList.contains('todo')){ // 다시 누르면 일반 글머리로
-    ul.classList.remove('todo'); ul.querySelectorAll(':scope > li').forEach(x=>x.removeAttribute('data-checked'));
-  } else { ul.classList.add('todo'); rteFixTodo(area); }
+  rteFixTodo(area);
   area.dispatchEvent(new Event('input', { bubbles:true }));
 }
 document.addEventListener('input', e=>{
   const area = e.target.closest && e.target.closest('.rte-area');
-  if(!area || e.inputType!=='insertText' || e.data!==' ') { if(area) rteFixTodo(area); return; }
-  const sel = window.getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return;
-  const node = sel.anchorNode; if(!node || node.nodeType!==3) return;
-  // 줄(블록) 맨 앞부터 커서까지 쓴 글자
-  const blockEl = node.parentElement.closest('li, div, p') ;
-  const block = blockEl && area.contains(blockEl) && blockEl!==area ? blockEl : area;
-  const r = document.createRange(); r.setStart(block, 0); r.setEnd(node, sel.anchorOffset);
-  // 줄 맨 앞이 아니면(앞에 다른 줄이 있는 영역 자체) 줄 시작을 텍스트 노드 기준으로
-  let typed = r.toString();
-  if(block===area){ const before = node.nodeValue.slice(0, sel.anchorOffset); if(node.previousSibling && node.previousSibling.nodeName!=='BR') return; typed = before; r.setStart(node, 0); }
-  typed = typed.replace(/\u00a0/g,' ');
-  const trig = typed==='[] ' || typed==='[ ] ' ? 'todo' : (typed==='- ' || typed==='* ') ? 'ul' : /^1[.)] $/.test(typed) ? 'ol' : null;
+  if(!area) return;
+  if(e.inputType!=='insertText' || e.data!==' ' || area.closest('.rte.ro')){ rteFixTodo(area); return; }
+  const sel = window.getSelection(); if(!sel.rangeCount || !sel.isCollapsed || sel.anchorNode.nodeType!==3) return;
+  const L = rteLine(area); if(!L || !L.first) return;
+  // 줄 맨 앞부터 커서까지 쓴 글자
+  const r0 = document.createRange(); r0.setStartBefore(L.first); r0.setEnd(sel.anchorNode, sel.anchorOffset);
+  const typed = r0.toString().replace(/\u00a0/g,' ');
+  const trig = /^\[ ?\] $/.test(typed) ? 'todo' : /^[-*] $/.test(typed) ? 'ul' : /^1[.)] $/.test(typed) ? 'ol' : null;
   if(!trig) return;
-  const inLi = block.tagName==='LI';
+  const inLi = L.block.tagName==='LI';
   if(inLi && trig!=='todo') return;            // 이미 목록 안이면 '-'는 그냥 글자
-  r.deleteContents();
-  if(!block.textContent && block!==area && block.tagName!=='LI') block.innerHTML = '<br>';
+  // 1) 이 줄만 따로 떼어 내고  2) 줄 앞 단축어 지우고  3) 목록으로
+  if(!inLi) rteIsolateLine(area);
+  const L2 = rteLine(area);
+  const line = L2.block;
+  const r = document.createRange(); r.setStartBefore(L2.first); r.setEnd(sel.anchorNode, sel.anchorOffset); r.deleteContents();
+  if(!line.textContent && line!==area && !line.querySelector('br')) line.appendChild(document.createElement('br'));
+  if(line!==area && line.tagName!=='LI'){ const c = document.createRange(); c.setStart(line, 0); c.collapse(true); sel.removeAllRanges(); sel.addRange(c); }
   try{ document.execCommand('styleWithCSS', false, false); }catch(err){}
-  if(trig==='todo') rteMakeTodo(area);
-  else document.execCommand(trig==='ul' ? 'insertUnorderedList' : 'insertOrderedList');
+  if(trig==='todo' && inLi){ rteSplitLi(L2.block, true); }
+  else {
+    document.execCommand(trig==='ol' ? 'insertOrderedList' : 'insertUnorderedList');
+    const li = rteCurLi(area);
+    if(li && trig!=='ol') rteSplitLi(li, trig==='todo');   // 옆 목록과 섞이지 않게 이 항목만 원하는 종류로
+  }
+  rteFixTodo(area);
   area.dispatchEvent(new Event('input', { bubbles:true }));
 });
 document.addEventListener('keydown', e=>{
