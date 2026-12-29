@@ -36,6 +36,7 @@ button{cursor:pointer}
 a{color:var(--pine)}
 .hidden{display:none!important}
 body:not(.can-edit) .editor-only{display:none!important}
+body:not(.can-guide) .guide-only{display:none!important}
 
 /* 로그인 */
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -570,6 +571,110 @@ mark.hl{background:#FBEFC9;color:inherit;border-radius:2px;padding:0 1px}
 .mention-pop button small{color:var(--faint);font-size:11px;margin-left:auto}
 .mention-pop .a{width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .rte-area a{cursor:pointer}
+/* 유저 사진 수급 가이드 */
+.nav-lock{margin-left:auto;font-size:11px;opacity:.6}
+.ugc{max-width:1280px}
+.ugc-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.ugc-hero h2{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;margin:0}
+.ugc-hero p{font-size:13px;color:var(--muted);margin:6px 0 0}
+.ugc-hero .row{display:flex;gap:8px;flex-wrap:wrap}
+.lock-chip{font-size:11.5px;font-weight:600;background:#EEF2F8;color:#475569;border-radius:999px;padding:3px 9px}
+.ugc .block-head .sub{font-size:12px;color:var(--muted)}
+.ugc .block-head .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.ugc .block-head .seg small{color:var(--faint);margin-left:3px}
+.ugc .block-head .seg button.on small{color:inherit;opacity:.8}
+.chk-grid{list-style:none;margin:0;padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.chk-grid li{display:flex;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FBFCFE}
+.chk-grid .no,.g-item .no{width:22px;height:22px;border-radius:50%;background:#2563EB;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.chk-grid b{font-size:13.5px}
+.chk-grid p{font-size:12px;color:var(--muted);line-height:1.55;margin:3px 0 0}
+.fill-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:14px 20px;border-bottom:1px solid var(--line);background:#F8FAFD}
+.fill-row .lb{font-size:12px;font-weight:700;color:var(--ink);align-self:center;margin-right:4px}
+.fill-row label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted)}
+.fill-row input{height:32px;border:1px solid var(--line);border-radius:8px;padding:0 9px;font-size:12.5px;width:140px;background:#fff}
+.fill-row input:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 3px #E8EFFE}
+.dm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;padding:16px 20px}
+.dm-card{border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.dm-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--line);background:#FBFCFE}
+.dm-h b{font-size:13px}
+.dm-body{padding:12px 14px;font-size:12.8px;line-height:1.7;white-space:pre-wrap;color:#334155;flex:1}
+.ph{background:#FEF3C7;color:#B45309;border-radius:4px;padding:0 3px;font-weight:600}
+.ph.on{background:#E8EFFE;color:#1D4ED8}
+.g-edit{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.g-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.g-top{display:flex;gap:6px;align-items:center}
+.g-top input{flex:1;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-weight:700;font-size:13px}
+.g-item textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.8px;line-height:1.6;resize:vertical;font-family:inherit}
+.g-top input:focus,.g-item textarea:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 3px #E8EFFE}
+.g-foot{display:flex;gap:8px;align-items:center}
+.g-foot .muted{margin-right:auto;font-size:12px}
+.ugc-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:16px 20px 4px}
+.ugc-stats .st{border:1px solid var(--line);border-radius:12px;padding:11px 14px;display:flex;flex-direction:column;gap:2px}
+.ugc-stats .st span{font-size:12px;color:var(--muted)}
+.ugc-stats .st b{font-size:20px;font-weight:800}
+.ugc-stats .st small{font-size:11px;color:var(--faint)}
+.ugc-stats .st.warn{border-color:#FCD34D;background:#FFFBEB}
+.ugc-stats .st.warn b{color:#B45309}
+.ugc-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px 6px}
+.ugc-filters select,.ugc-filters input[type=date]{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:12.5px;background:#fff}
+.ugc-filters .srch{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 10px;height:34px;min-width:240px;flex:1;max-width:340px;color:var(--faint);background:#fff}
+.ugc-filters .srch svg{width:14px;height:14px}
+.ugc-filters .srch input{border:none;outline:none;flex:1;font-size:12.5px;min-width:0}
+.ugc-filters .custom{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.ugc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 20px 12px}
+.ugc-chips button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:12px;color:#475569;cursor:pointer}
+.ugc-chips button b{color:var(--ink)}
+.ugc-chips button.on{background:#121A2B;border-color:#121A2B;color:#fff}
+.ugc-chips button.on b{color:#fff}
+.ugc-chips i{width:8px;height:8px;border-radius:50%}
+.ugc-tbl{width:100%;border-collapse:collapse;font-size:12.8px}
+.ugc-tbl th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:left;padding:9px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#F8FAFD;white-space:nowrap}
+.ugc-tbl td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ugc-tbl tr:hover td{background:#FBFCFE}
+.ugc-tbl .nw{white-space:nowrap}
+.ugc-tbl .hd{font-weight:600;color:var(--ink)}
+.ugc-tbl .hd:hover{color:#2563EB;text-decoration:underline}
+.ugc-tbl .lk{color:#2563EB;font-size:12px}
+.ugc-tbl .memo{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.ugc-tbl .act{text-align:right}
+.ugc-tbl .act .btn{padding:3px 8px}
+.ugc-tbl .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.ugc-tbl .muted{color:var(--faint)}
+.ugc-tbl .empty{text-align:center;color:var(--muted);padding:28px}
+.rg{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 5px;margin-right:6px;background:#EEF2F8;color:#475569}
+.rg.ov{background:#EDE9FE;color:#6D28D9}
+.stay-row{display:flex;gap:6px}
+.f .stay-row select{width:86px;flex:none}
+.tag{font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 5px}
+.tag.warn{background:#FEF3C7;color:#B45309}.tag.bad{background:#FDECEC;color:#DC2626}
+.st-sel{border:none;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:700;cursor:pointer;appearance:auto}
+.s-req{background:#FEF3C7;color:#B45309}.s-ok{background:#E3F4FC;color:#0284C7}.s-got{background:#E8EFFE;color:#2563EB}
+.s-done{background:#E7F7EE;color:#16A34A}.s-no{background:#FDECEC;color:#DC2626}.s-none{background:#EEF2F8;color:#64748B}
+.ugc-chips i.s-req{background:#F59E0B}.ugc-chips i.s-ok{background:#0EA5E9}.ugc-chips i.s-got{background:#2563EB}.ugc-chips i.s-done{background:#16A34A}.ugc-chips i.s-no{background:#EF4444}.ugc-chips i.s-none{background:#94A3B8}
+#ugc-dlg{width:min(640px,94vw)}
+#ugc-overlay,#acc-overlay{z-index:64}
+.f .quick{display:flex;gap:6px;margin-top:5px}
+.f .quick button{border:1px solid var(--line);background:#fff;border-radius:6px;font-size:11px;padding:2px 7px;color:#475569;cursor:pointer}
+#acc-dlg{width:min(520px,94vw)}
+.acc-list{display:flex;flex-direction:column}
+.acc-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.acc-row .av{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.acc-row .nm{flex:1;font-weight:600;font-size:13.5px}
+.acc-row .nm small{color:var(--faint);font-weight:500;margin-left:4px}
+.sw{position:relative;width:38px;height:22px}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;background:#CBD5E1;border-radius:999px;transition:.15s;pointer-events:none}
+.sw i::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw input:checked + i{background:#2563EB}
+.sw input:checked + i::after{left:19px}
+.acc-add{border:1px dashed #BFDBFE;border-radius:12px;padding:12px 14px;background:#F8FAFF}
+.acc-add b{font-size:13.5px}
+.acc-add p{font-size:12px;color:var(--muted);margin:3px 0 10px}
+.acc-add .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.acc-add input#acc-name{flex:1;min-width:160px;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:13px}
+.acc-add .ck{font-size:12px;color:#475569;display:flex;gap:5px;align-items:center}
+.acc-note{font-size:11.5px;color:var(--faint);line-height:1.6;margin:0}
+@media (max-width:900px){ .ugc-stats{grid-template-columns:repeat(2,1fr)} .dm-grid{grid-template-columns:1fr} }
 /* 메모 템플릿 */
 .rte-bar .rte-tpl{width:auto;padding:0 9px;gap:5px;color:#2563EB;background:#E8EFFE;font-weight:600;font-size:12.5px}
 .rte-bar .rte-tpl svg{width:15px;height:15px}
@@ -874,6 +979,7 @@ tbody tr:hover td{background:#F8FAFD}
       <div class="nav-label">기록·안내</div>
       <button data-v="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"/><path d="M10 13h4"/></svg>아카이브</button>
       <button data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg>요청 프로세스 안내</button>
+      <button data-v="ugc" class="guide-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>사진 수급 가이드<span class="nav-lock" title="가이드 권한이 있는 팀원만 보여요">🔒</span></button>
       <div class="nav-label editor-only">설정</div>
       <button type="button" class="editor-only" data-act="colors" onclick="event.stopPropagation();openColorDlg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4"/><circle cx="12" cy="7.5" r="1.4"/><circle cx="15.5" cy="10" r="1.4"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/></svg>담당자 색 설정</button>
       <button type="button" class="editor-only" data-act="tpl" onclick="event.stopPropagation();openTplDlg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>메모 템플릿</button>
@@ -1031,6 +1137,7 @@ tbody tr:hover td{background:#F8FAFD}
       </section>
 
       <!-- 안내 -->
+      <section class="view" id="v-ugc"><div class="ugc" id="ugc"></div></section>
       <section class="view" id="v-guide">
         <div class="guide" id="guide"></div>
       </section>
@@ -1053,6 +1160,19 @@ tbody tr:hover td{background:#F8FAFD}
 
 <div class="toast" id="toast"></div>
 
+<!-- 유저 사진 수급: 요청자 편집 -->
+<div class="overlay" id="ugc-overlay" onclick="closeUgcDlg()"></div>
+<div class="own-dlg ugc-dlg" id="ugc-dlg" role="dialog" aria-modal="true" aria-labelledby="ugc-dlg-title">
+  <div class="own-head"><h3 id="ugc-dlg-title">요청자 추가</h3><button class="btn ghost sm" onclick="closeUgcDlg()" aria-label="닫기">✕</button></div>
+  <div class="own-body" id="ugc-dlg-body"></div>
+  <div class="own-foot"><span class="msg" id="ugc-dlg-msg"></span><button class="btn ghost sm hidden" id="ugc-del" onclick="ugcDelete()" style="color:var(--bad)">삭제</button><button class="btn" onclick="closeUgcDlg()">취소</button><button class="btn primary" id="ugc-save" onclick="ugcSaveRow()">저장</button></div>
+</div>
+<!-- 유저 사진 수급: 접근 권한 -->
+<div class="overlay" id="acc-overlay" onclick="closeAccessDlg()"></div>
+<div class="own-dlg acc-dlg" id="acc-dlg" role="dialog" aria-modal="true" aria-labelledby="acc-title">
+  <div class="own-head"><div><h3 id="acc-title">가이드 접근 권한</h3><p class="tpl-sub">권한이 있는 팀원만 왼쪽 메뉴에서 이 탭을 볼 수 있어요</p></div><button class="btn ghost sm" onclick="closeAccessDlg()" aria-label="닫기">✕</button></div>
+  <div class="own-body" id="acc-body"></div>
+</div>
 <!-- 메모 템플릿 관리 -->
 <div class="overlay" id="tpl-overlay" onclick="closeTplDlg()"></div>
 <div class="own-dlg tpl-dlg" id="tpl-dlg" role="dialog" aria-modal="true" aria-labelledby="tpl-title">
@@ -1150,6 +1270,8 @@ let calY = now.getFullYear(), calM = now.getMonth();
 let current = null;    // 열린 요청
 const normName = n => String(n||'').replace(/\s+/g,'');
 const canEdit = () => MEMBERS.some(m => normName(m) === normName(me));
+let GUIDE_MEMBERS = [];   // 유저 사진 수급 가이드를 볼 수 있는 팀원 (설정 탭 C열)
+const canGuide = () => canEdit() && GUIDE_MEMBERS.some(m => normName(m) === normName(me));
 
 // ══════════════════════════════════════
 //  날짜 유틸 (브라우저 로컬 시간 = KST 기준)
@@ -1357,6 +1479,7 @@ function flagsOf(r){
 function applyData(j){
   MEMBERS = (j.members || []).filter(m => !INACTIVE_MEMBERS.some(x => normName(x) === normName(m)));
   MEMBER_COLORS = j.memberColors || {};
+  GUIDE_MEMBERS = j.guideMembers || j.members || [];
   TEMPLATES = j.templates || [];
   ALL = [ ...(j.data||[]).map(fromV2), ...(j.legacy||[]).map(fromLegacy) ];
   OWN = (j.own||[]).map(fromOwn);
@@ -1454,6 +1577,8 @@ function startAutoRefresh(){
 }
 function updateRole(){
   document.body.classList.toggle('can-edit', canEdit());
+  document.body.classList.toggle('can-guide', canGuide());
+  if(view==='ugc' && !canGuide()) go('dashboard');
   const el = document.getElementById('role');
   el.textContent = canEdit() ? '콘텐츠팀 · 수정 가능' : '보기 전용';
   el.style.color = canEdit() ? 'var(--pine)' : 'var(--muted)';
@@ -1495,7 +1620,7 @@ function emptyRow(cols, text){ return `<tr><td colspan="${cols}" class="empty" s
 // ══════════════════════════════════════
 //  화면 전환
 // ══════════════════════════════════════
-const TITLES = { dashboard:'홈', requests:'요청 목록', calendar:'발행 캘린더', archive:'아카이브', guide:'요청 프로세스 안내' };
+const TITLES = { dashboard:'홈', requests:'요청 목록', calendar:'발행 캘린더', archive:'아카이브', guide:'요청 프로세스 안내', ugc:'유저 사진 수급 가이드' };
 function go(v){
   view = v;
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on', el.id==='v-'+v));
@@ -1509,7 +1634,7 @@ function render(){
   const c = v2.filter(r=>r.status==='new').length;
   const el = document.getElementById('cnt-new');
   el.textContent = c; el.classList.toggle('zero', !c);
-  ({ dashboard:renderDashboard, requests:renderRequests, calendar:renderCalendar, archive:renderArchive, guide:renderGuide })[view]();
+  ({ dashboard:renderDashboard, requests:renderRequests, calendar:renderCalendar, archive:renderArchive, guide:renderGuide, ugc:renderUgc })[view]();
 }
 
 // ══════════════════════════════════════
@@ -2411,6 +2536,364 @@ function openNoti(id){
   const exists = String(x.ref).startsWith('OWN-') ? OWN.some(o=>o.id===x.ref) : ALL.some(r=>r.id===x.ref);
   if(exists) openPanel(x.ref); else toast('삭제됐거나 찾을 수 없는 항목이에요.');
 }
+
+// ══════════════════════════════════════
+//  유저 사진 수급 가이드 (가이드 권한 팀원 전용)
+// ══════════════════════════════════════
+const UGC_CHANNELS = ['IG 피드','IG 릴스','IG 스토리','스레드','뉴스레터','블로그','유튜브','JP IG','JP 뉴스레터','기타'];
+const UGC_STATUS = [
+  { k:'요청함',   c:'s-req',  d:'DM 보내고 회신 기다리는 중' },
+  { k:'허락',     c:'s-ok',   d:'사용 허락 받음 · 원본 대기' },
+  { k:'원본 수령', c:'s-got',  d:'원본 파일 받음' },
+  { k:'게시 완료', c:'s-done', d:'우리 채널에 게시함' },
+  { k:'거절',     c:'s-no',   d:'' },
+  { k:'무응답',   c:'s-none', d:'' },
+];
+const UGC_TPL_NAME = 'UGC 수급 체크';
+const UGC_DEFAULT_GUIDE = [
+  { type:'check', title:'원본 화질', body:'긴 변 1080px 이상 원본 파일로 받기. 캡처본·스토리 다운로드본은 쓰지 않아요.' },
+  { type:'check', title:'촬영자 = 업로더', body:'본인이 직접 찍은 사진인지 확인해요. 리그램·퍼온 사진은 원작자에게 다시 요청해요.' },
+  { type:'check', title:'사용 범위·기간 동의', body:'어느 채널에, 얼마 동안, 광고 집행 여부까지 DM에 적고 "동의" 답장을 받아요.' },
+  { type:'check', title:'인물 노출 여부', body:'얼굴이 알아볼 수 있게 나오면 본인 동의를 따로 확인해요. 아이 얼굴은 쓰지 않아요.' },
+  { type:'check', title:'크레딧 표기', body:'게시물에 @계정 크레딧을 꼭 넣어요. 원하는 표기 방식이 있는지 물어봐요.' },
+  { type:'check', title:'보정·크롭', body:'비율 맞춤 크롭까지만. 색감 보정이 크면 게시 전에 공유해요.' },
+  { type:'check', title:'기록 남기기', body:'아래 요청자 리스트에 등록하고, 동의 DM 캡처 링크를 메모에 남겨요.' },
+  { type:'req', title:'IG DM · 기본 요청', body:`안녕하세요, 스테이폴리오입니다 :)
+{스테이명}에서 남겨주신 사진이 공간의 분위기를 너무 잘 담고 있어서 연락드렸어요.
+혹시 이 사진을 스테이폴리오 {채널}에 소개해도 괜찮을까요?
+
+· 사용 범위 : 스테이폴리오 {채널} 게시물 (광고 집행 없음)
+· 사용 기간 : 게시일로부터 {기간}
+· 크레딧 : 사진에 {계정} 계정을 함께 표기해 드려요
+
+괜찮으시다면 원본 사진(가능하면 고화질)을 DM으로 보내주시면 감사하겠습니다.
+편하게 답장 주세요 🙏` },
+  { type:'req', title:'IG DM · 짧은 버전', body:`안녕하세요 스테이폴리오입니다! {스테이명} 사진이 너무 좋아서요 🙂
+스테이폴리오 {채널}에 {계정} 크레딧과 함께 소개해도 괜찮을까요? (게시일로부터 {기간}, 광고 집행 없음)
+괜찮으시면 원본 사진 DM으로 부탁드려요!` },
+  { type:'req', title:'JP · 日本語 依頼', body:`こんにちは、STAYFOLIOです。
+{스테이명}で撮影されたお写真がとても素敵で、ご連絡いたしました。
+STAYFOLIOの{채널}でご紹介させていただいてもよろしいでしょうか？
+
+・使用範囲：STAYFOLIO公式{채널}の投稿（広告利用なし）
+・使用期間：投稿日から{기간}
+・クレジット：{계정} 様のアカウントを記載いたします
+
+ご快諾いただける場合、元のお写真（高画質）をDMでお送りいただけますと幸いです。
+どうぞよろしくお願いいたします。` },
+  { type:'reply', title:'허락 받았을 때 · 원본 요청', body:`흔쾌히 허락해 주셔서 감사해요! 🙏
+원본 사진은 이 DM으로 보내주시면 되고, 게시 일정이 정해지면 다시 알려드릴게요.
+게시물에는 {계정} 크레딧을 꼭 함께 표기하겠습니다.` },
+  { type:'reply', title:'원본 받았을 때', body:`원본 잘 받았어요, 감사합니다!
+{채널} 게시가 확정되면 링크와 함께 다시 연락드릴게요 :)` },
+  { type:'reply', title:'게시 완료 안내', body:`안녕하세요, 스테이폴리오입니다 :)
+보내주신 사진이 오늘 스테이폴리오 {채널}에 소개되었어요.
+{게시 링크}
+소중한 사진 공유해 주셔서 다시 한번 감사드려요!` },
+  { type:'reply', title:'거절·보류 답장', body:`답장 주셔서 감사해요! 말씀 충분히 이해했어요 :)
+앞으로도 {스테이명}에서의 좋은 기억 많이 남겨주세요.` },
+];
+const UGC_FILL_KEYS = [['계정','@계정'],['스테이명','스테이명'],['채널','IG 피드'],['기간','1년'],['게시 링크','https://']];
+let UGC = { loaded:false, loading:false, err:'', rows:[], guide:null, access:[] };
+let ugcF = { q:'', basis:'date', period:'all', from:'', to:'', channel:'', status:'', owner:'', region:'' };
+let ugcTab = 'req', ugcFill = { '채널':'IG 피드', '기간':'1년' }, ugcEditing = null, ugcRowEditing = null;
+let ugcTplChecked = false;
+
+async function ugcApi(action, extra){
+  const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({ action, user:me, ...(extra||{}) }) });
+  const j = await res.json(); if(j.ok === false) throw new Error(j.error); return j;
+}
+async function loadUgc(){
+  if(UGC.loading) return;
+  UGC.loading = true; UGC.err = '';
+  try{
+    const j = await ugcApi('ugcList');
+    UGC.rows = j.rows || []; UGC.guide = j.guide; UGC.access = j.access || []; UGC.loaded = true;
+    ensureUgcTemplate();
+  }catch(e){ UGC.err = e.message; }
+  UGC.loading = false;
+  if(view==='ugc') renderUgc();
+}
+const ugcGuide = type => (UGC.guide || UGC_DEFAULT_GUIDE).filter(g=>g.type===type);
+// 메모 템플릿 'UGC 수급 체크'가 없으면 한 번 만들어 둠
+async function ensureUgcTemplate(){
+  if(ugcTplChecked || !canGuide()) return; ugcTplChecked = true;
+  if(TEMPLATES.some(t=>t.name===UGC_TPL_NAME)) return;
+  const html = `<div><b>📸 UGC 수급 체크</b></div><div>계정 : @</div><div>스테이 : </div><div>사용 채널 : </div><div>사용 기간 : 게시일로부터 </div><div><br></div><div><b>■ 수급 전 체크</b></div><ul>${ugcGuide('check').map(c=>`<li>☐ ${esc(c.title)}</li>`).join('')}</ul><div><b>■ 진행 기록</b></div><ul><li>DM 보낸 날 : </li><li>허락 받은 날 / 동의 캡처 : </li><li>원본 수령 : </li><li>게시일 / 링크 : </li></ul>`;
+  try{
+    const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({ action:'saveTemplate', user:me, tpl:{ emoji:'📸', name:UGC_TPL_NAME, html } }) });
+    const j = await res.json(); if(j.ok !== false && j.tpl) TEMPLATES.push(j.tpl);
+  }catch(e){ console.warn('UGC 템플릿 등록 실패', e); }
+  if(view==='ugc') renderUgc();
+}
+function ugcStatus(k){ return UGC_STATUS.find(x=>x.k===k) || UGC_STATUS[0]; }
+function ugcPeriodRange(){
+  const t = parseDate(today()), f = ugcF;
+  if(f.period==='week') return [ymd(weekStart(t)), ymd(addDays(weekStart(t),6))];
+  if(f.period==='month') return [ymd(new Date(t.getFullYear(), t.getMonth(), 1)), ymd(new Date(t.getFullYear(), t.getMonth()+1, 0))];
+  if(f.period==='30') return [ymd(addDays(t,-29)), ymd(t)];
+  if(f.period==='90') return [ymd(addDays(t,-89)), ymd(t)];
+  if(f.period==='custom') return [f.from || '0000-00-00', f.to || '9999-12-31'];
+  return null;
+}
+function ugcFiltered(skipStatus){
+  const f = ugcF, rg = ugcPeriodRange(), q = f.q.trim().toLowerCase();
+  return UGC.rows.filter(r=>{
+    if(rg){ const d = r[f.basis]; if(!d || d < rg[0] || d > rg[1]) return false; }
+    if(f.channel && r.channel !== f.channel) return false;
+    if(f.region && (r.region || '국내') !== f.region) return false;
+    if(f.owner && normName(r.owner) !== normName(f.owner)) return false;
+    if(!skipStatus && f.status && r.status !== f.status) return false;
+    if(q && ![r.handle, r.stay, r.region, r.memo, r.channel, r.owner, r.link].some(v=>String(v||'').toLowerCase().includes(q))) return false;
+    return true;
+  }).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
+}
+function ugcFillText(body, forCopy){
+  return String(body||'').replace(/\{([^{}]{1,12})\}/g, (m, k)=>{
+    let v = (ugcFill[k]||'').trim();
+    if(k==='계정' && v) v = '@' + v.replace(/^@+/,'');
+    if(forCopy) return v || m;
+    return v ? `<span class="ph on">${esc(v)}</span>` : `<span class="ph">${esc(m)}</span>`;
+  });
+}
+function renderUgc(){
+  const box = document.getElementById('ugc'); if(!box) return;
+  if(!canGuide()){ box.innerHTML = '<div class="empty">가이드 권한이 있는 팀원만 볼 수 있어요.</div>'; return; }
+  if(!UGC.loaded){
+    box.innerHTML = UGC.err ? `<div class="empty">불러오지 못했어요: ${esc(UGC.err)}<br><button class="btn sm" style="margin-top:10px" onclick="loadUgc()">다시 시도</button></div>` : '<div class="empty">가이드를 불러오는 중…</div>';
+    if(!UGC.err) loadUgc(); return;
+  }
+  const tpl = TEMPLATES.find(t=>t.name===UGC_TPL_NAME);
+  const checks = ugcGuide('check');
+  const editC = ugcEditing==='check', editD = ugcEditing==='req' || ugcEditing==='reply';
+  const dms = ugcGuide(ugcTab);
+  box.innerHTML = `
+  <div class="ugc-hero">
+    <div><h2>유저 사진 수급 가이드 <span class="lock-chip">🔒 팀원 전용</span></h2><p>스테이 이용객이 올린 사진을 온드미디어에 쓰기 전, 꼭 확인할 것과 DM 문구, 요청자 기록을 한곳에 모았어요.</p></div>
+    <div class="row">
+      <button class="btn sm" onclick="${tpl?`openTplDlg('${esc(tpl.id)}')`:'ensureUgcTemplate()'}">📸 메모 템플릿 ‘${UGC_TPL_NAME}’ ${tpl?'열기':'만들기'}</button>
+      <button class="btn sm" onclick="openAccessDlg()">👥 접근 권한</button>
+    </div>
+  </div>
+
+  <div class="block ugc-check">
+    <div class="block-head"><h3>수급 전 체크리스트</h3><span class="sub">하나라도 빠지면 게시하지 않아요</span>
+      <div class="right">${editC?'':`<button class="btn ghost sm" onclick="ugcStartEdit('check')">✎ 항목 편집</button>`}</div></div>
+    ${editC ? ugcEditor('check') : `<ol class="chk-grid">${checks.map((c,i)=>`<li><span class="no">${i+1}</span><div><b>${esc(c.title)}</b><p>${esc(c.body)}</p></div></li>`).join('')}</ol>`}
+  </div>
+
+  <div class="block ugc-dm" id="ugc-dm">
+    <div class="block-head"><h3>DM 문구</h3>
+      <div class="seg" role="tablist"><button class="${ugcTab==='req'?'on':''}" onclick="ugcSetTab('req')">사용 허락 요청 <small>${ugcGuide('req').length}</small></button><button class="${ugcTab==='reply'?'on':''}" onclick="ugcSetTab('reply')">회신 <small>${ugcGuide('reply').length}</small></button></div>
+      <div class="right">${editD?'':`<button class="btn ghost sm" onclick="ugcStartEdit(ugcTab)">✎ 문구 편집</button>`}</div></div>
+    ${editD ? ugcEditor(ugcEditing) : `
+    <div class="fill-row"><span class="lb">빈칸 채우기</span>
+      ${UGC_FILL_KEYS.map(([k,ph])=>`<label><span>${k}</span><input data-fill="${k}" value="${esc(ugcFill[k]||'')}" placeholder="${ph}"></label>`).join('')}
+      <button class="btn ghost sm" onclick="ugcFill={'채널':'IG 피드','기간':'1년'};renderUgc()">초기화</button></div>
+    <div class="dm-grid">${dms.map((d,i)=>`<div class="dm-card"><div class="dm-h"><b>${esc(d.title)}</b><button class="btn sm primary" onclick="ugcCopy(${i})">복사</button></div><div class="dm-body" id="dm-${i}">${ugcFillText(esc(d.body))}</div></div>`).join('') || '<div class="empty">문구가 없어요. ‘문구 편집’에서 추가해 주세요.</div>'}</div>`}
+  </div>
+
+  <div class="block ugc-list">
+    <div class="block-head"><h3>요청자 관리</h3><span class="sub" id="ugc-cnt"></span><div class="right"><button class="btn sm primary" onclick="openUgcDlg()">＋ 요청자 추가</button></div></div>
+    <div class="ugc-stats" id="ugc-stats"></div>
+    <div class="ugc-filters">
+      <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ugc-q" type="search" placeholder="계정, 스테이, 메모 검색" value="${esc(ugcF.q)}"></label>
+      <select id="ugc-basis" aria-label="날짜 기준"><option value="date">요청일 기준</option><option value="postDate">게시일 기준</option><option value="until">사용 기한 기준</option></select>
+      <select id="ugc-period" aria-label="기간"><option value="all">전체 기간</option><option value="week">이번 주</option><option value="month">이번 달</option><option value="30">지난 30일</option><option value="90">지난 90일</option><option value="custom">직접 선택</option></select>
+      <span class="custom ${ugcF.period==='custom'?'':'hidden'}"><input type="date" id="ugc-from" value="${ugcF.from}"> ~ <input type="date" id="ugc-to" value="${ugcF.to}"></span>
+      <select id="ugc-region" aria-label="지역"><option value="">국내·해외 전체</option><option>국내</option><option>해외</option></select>
+      <select id="ugc-ch" aria-label="채널"><option value="">채널 전체</option>${UGC_CHANNELS.map(c=>`<option>${c}</option>`).join('')}</select>
+      <select id="ugc-owner" aria-label="담당"><option value="">담당 전체</option>${MEMBERS.map(m=>`<option>${esc(m)}</option>`).join('')}</select>
+    </div>
+    <div class="ugc-chips" id="ugc-chips"></div>
+    <div class="tbl-wrap"><table class="ugc-tbl"><thead><tr><th>요청일</th><th>계정</th><th>스테이</th><th>채널</th><th>상태</th><th>게시일</th><th>담당</th><th>메모</th><th></th></tr></thead><tbody id="ugc-body"></tbody></table></div>
+  </div>`;
+  const set = (id,v)=>{ const el = document.getElementById(id); if(el) el.value = v; };
+  set('ugc-basis', ugcF.basis); set('ugc-period', ugcF.period); set('ugc-ch', ugcF.channel); set('ugc-region', ugcF.region); set('ugc-owner', ugcF.owner);
+  renderUgcList();
+}
+function renderUgcList(){
+  const rows = ugcFiltered(), base = ugcFiltered(true), t = today();
+  const cnt = k => base.filter(r=>r.status===k).length;
+  document.getElementById('ugc-chips').innerHTML = `<button class="${!ugcF.status?'on':''}" data-st="">전체 <b>${base.length}</b></button>` +
+    UGC_STATUS.map(s=>`<button class="${ugcF.status===s.k?'on':''}" data-st="${s.k}"><i class="${s.c}"></i>${s.k} <b>${cnt(s.k)}</b></button>`).join('');
+  const answered = base.filter(r=>r.status!=='요청함').length, okN = base.filter(r=>['허락','원본 수령','게시 완료'].includes(r.status)).length;
+  const soon = UGC.rows.filter(r=>r.until && r.status==='게시 완료' && diffDays(t, r.until) >= 0 && diffDays(t, r.until) <= 30).length;
+  const waitLong = base.filter(r=>r.status==='요청함' && r.date && diffDays(r.date, t) >= 7).length;
+  document.getElementById('ugc-stats').innerHTML = [
+    ['요청', base.length, '지금 필터 기준'],
+    ['회신 대기', cnt('요청함'), waitLong ? `7일 넘은 요청 ${waitLong}건` : 'DM 보내고 기다리는 중'],
+    ['허락률', answered ? Math.round(okN/answered*100) + '%' : '-', `회신 ${answered}건 중 허락 ${okN}건`],
+    ['게시 완료', cnt('게시 완료'), '우리 채널에 올라간 사진'],
+    ['사용 기한 임박', soon, '30일 안에 끝나는 게시물'],
+  ].map(([a,b,c],i)=>`<div class="st ${i===4&&soon?'warn':''}"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
+  document.getElementById('ugc-cnt').textContent = `${rows.length}건${rows.length!==UGC.rows.length?` / 전체 ${UGC.rows.length}건`:''}`;
+  document.getElementById('ugc-body').innerHTML = rows.map(r=>`<tr>
+    <td class="nw">${r.date?short(r.date):'-'}</td>
+    <td class="nw"><a href="https://www.instagram.com/${esc(String(r.handle).replace(/^@/,''))}/" target="_blank" rel="noopener" class="hd">${esc(r.handle)}</a>${r.link?` <a href="${esc(r.link)}" target="_blank" rel="noopener" class="lk" title="원본·게시 링크">↗</a>`:''}</td>
+    <td><span class="rg ${(r.region||'국내')==='해외'?'ov':''}">${esc(r.region||'국내')}</span>${esc(r.stay||'-')}</td>
+    <td class="nw">${esc(r.channel||'-')}</td>
+    <td><select class="st-sel ${ugcStatus(r.status).c}" data-id="${esc(r.id)}" aria-label="상태">${UGC_STATUS.map(s=>`<option ${s.k===r.status?'selected':''}>${s.k}</option>`).join('')}</select></td>
+    <td class="nw">${r.postDate?short(r.postDate):'<span class="muted">-</span>'}</td>
+    <td class="nw">${r.owner?`<span class="dot" style="background:${ownerColor(r.owner)}"></span>${esc(r.owner)}`:'<span class="muted">-</span>'}</td>
+    <td class="memo" title="${esc(r.memo)}">${esc(r.memo||'')}</td>
+    <td class="nw act"><button class="btn ghost sm" onclick="ugcToDm('${esc(r.id)}')" title="이 요청자 정보로 DM 문구 채우기">DM</button><button class="btn ghost sm" onclick="openUgcDlg('${esc(r.id)}')">수정</button></td>
+  </tr>`).join('') || `<tr><td colspan="9" class="empty">${UGC.rows.length ? '조건에 맞는 요청자가 없어요.' : '아직 등록된 요청자가 없어요. ‘＋ 요청자 추가’로 첫 기록을 남겨 주세요.'}</td></tr>`;
+}
+function ugcSetTab(t){ ugcTab = t; if(ugcEditing && ugcEditing!=='check') ugcEditing = null; renderUgc(); }
+function ugcCopyText(text){
+  const done = () => toast('복사했어요. DM 창에 붙여넣기 하세요.');
+  if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(done, ()=>fallback());
+  fallback();
+  function fallback(){ const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ toast('복사하지 못했어요. 직접 선택해서 복사해 주세요.'); } ta.remove(); }
+}
+function ugcCopy(i){
+  const d = ugcGuide(ugcTab)[i]; if(!d) return;
+  const text = ugcFillText(d.body, true);
+  const left = (text.match(/\{[^{}]{1,12}\}/g) || []);
+  ugcCopyText(text);
+  if(left.length) setTimeout(()=>toast(`복사했어요. 아직 빈칸 ${left.length}개(${[...new Set(left)].join(', ')})가 남아 있어요.`, 4000), 50);
+}
+function ugcToDm(id){
+  const r = UGC.rows.find(x=>x.id===id); if(!r) return;
+  ugcFill = { ...ugcFill, '계정': r.handle, '스테이명': r.stay || '', '채널': r.channel || ugcFill['채널'] || '', '게시 링크': r.link || '' };
+  ugcTab = r.status==='요청함' || !r.status ? 'req' : 'reply';
+  renderUgc();
+  document.getElementById('ugc-dm').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+// 문구·체크리스트 편집
+let ugcDraft = [];
+function ugcStartEdit(type){ ugcEditing = type; ugcDraft = ugcGuide(type).map(g=>({ ...g })); renderUgc(); }
+function ugcEditor(type){
+  const isCheck = type==='check';
+  return `<div class="g-edit">${ugcDraft.map((g,i)=>`<div class="g-item">
+      <div class="g-top"><span class="no">${i+1}</span><input data-gi="${i}" data-gk="title" value="${esc(g.title)}" placeholder="${isCheck?'항목 이름 (예: 원본 화질)':'문구 이름 (예: IG DM · 기본 요청)'}">
+        <button class="btn ghost sm" onclick="ugcDraftMove(${i},-1)" ${i?'':'disabled'} aria-label="위로">↑</button><button class="btn ghost sm" onclick="ugcDraftMove(${i},1)" ${i<ugcDraft.length-1?'':'disabled'} aria-label="아래로">↓</button><button class="btn ghost sm" onclick="ugcDraft.splice(${i},1);renderUgc()" aria-label="삭제" style="color:var(--bad)">삭제</button></div>
+      <textarea data-gi="${i}" data-gk="body" rows="${isCheck?2:7}" placeholder="${isCheck?'설명':'문구 내용 · {계정} {스테이명} {채널} {기간} {게시 링크} 를 넣으면 빈칸 채우기로 바뀌어요'}">${esc(g.body)}</textarea></div>`).join('')}
+    <button class="tpl-new" onclick="ugcDraft.push({type:'${type}',title:'',body:''});renderUgc()">＋ ${isCheck?'항목':'문구'} 추가</button>
+    <div class="g-foot"><span class="muted">${isCheck?'':'빈칸 자리: {계정} {스테이명} {채널} {기간} {게시 링크}'}</span><button class="btn" onclick="ugcEditing=null;renderUgc()">취소</button><button class="btn primary" id="g-save" onclick="ugcSaveGuide()">저장</button></div></div>`;
+}
+function ugcDraftMove(i, d){ const j = i + d; if(j<0 || j>=ugcDraft.length) return; [ugcDraft[i], ugcDraft[j]] = [ugcDraft[j], ugcDraft[i]]; renderUgc(); }
+async function ugcSaveGuide(){
+  const type = ugcEditing; if(!type) return;
+  const items = ['check','req','reply'].flatMap(t => t===type ? ugcDraft.filter(g=>g.title.trim()||g.body.trim()).map(g=>({ type:t, title:g.title.trim(), body:g.body })) : ugcGuide(t).map(g=>({ type:t, title:g.title, body:g.body })));
+  const btn = document.getElementById('g-save'); btn.disabled = true; btn.textContent = '저장 중…';
+  try{ const j = await ugcApi('ugcGuideSave', { types:['check','req','reply'], items }); UGC.guide = j.guide || items; ugcEditing = null; renderUgc(); toast('저장했어요. 팀원 모두에게 똑같이 보여요.'); }
+  catch(e){ toast('저장하지 못했어요: ' + e.message, 5000); btn.disabled = false; btn.textContent = '저장'; }
+}
+// 요청자 추가·수정
+function openUgcDlg(id){
+  const r = id ? UGC.rows.find(x=>x.id===id) : null;
+  ugcRowEditing = r ? r.id : null;
+  const v = r || { date: today(), status:'요청함', channel: ugcF.channel || 'IG 피드', owner: me, region: ugcF.region || '국내' };
+  document.getElementById('ugc-dlg-title').textContent = r ? '요청자 수정' : '요청자 추가';
+  document.getElementById('ugc-del').classList.toggle('hidden', !r);
+  document.getElementById('ugc-dlg-msg').textContent = r ? `등록 ${esc(r.by||'-')} · 수정 ${esc(r.updatedAt||'-')}` : '';
+  document.getElementById('ugc-dlg-msg').className = 'msg';
+  const opt = (list, cur) => list.map(x=>`<option ${x===cur?'selected':''}>${esc(x)}</option>`).join('');
+  document.getElementById('ugc-dlg-body').innerHTML = `<div class="form">
+    <div class="f"><label for="u-handle">계정 *</label><input id="u-handle" value="${esc(v.handle||'')}" placeholder="@instagram_id"></div>
+    <div class="f"><label for="u-date">요청일</label><input id="u-date" type="date" value="${esc(v.date||'')}"></div>
+    <div class="f"><label for="u-stay">스테이</label><div class="stay-row"><select id="u-region" aria-label="국내·해외">${opt(['국내','해외'], v.region||'국내')}</select><input id="u-stay" value="${esc(v.stay||'')}" placeholder="예: 단심 조천"></div></div>
+    <div class="f"><label for="u-channel">활용 채널</label><select id="u-channel">${opt(UGC_CHANNELS, v.channel)}</select></div>
+    <div class="f"><label for="u-status">상태</label><select id="u-status">${opt(UGC_STATUS.map(s=>s.k), v.status)}</select></div>
+    <div class="f"><label for="u-owner">담당</label><select id="u-owner"><option value="">-</option>${opt(MEMBERS, v.owner)}</select></div>
+    <div class="f"><label for="u-post">게시일</label><input id="u-post" type="date" value="${esc(v.postDate||'')}"></div>
+    <div class="f"><label for="u-until">사용 기한</label><input id="u-until" type="date" value="${esc(v.until||'')}"><div class="quick"><button type="button" onclick="ugcUntil(6)">게시일+6개월</button><button type="button" onclick="ugcUntil(12)">+1년</button></div></div>
+    <div class="f full"><label for="u-link">원본·게시 링크</label><input id="u-link" value="${esc(v.link||'')}" placeholder="원본 게시물 또는 우리 게시물 링크"></div>
+    <div class="f full"><label for="u-memo">메모</label><textarea id="u-memo" rows="3" placeholder="동의 DM 캡처 링크, 크레딧 요청사항 등">${esc(v.memo||'')}</textarea></div>
+  </div>`;
+  document.getElementById('ugc-overlay').classList.add('on'); document.getElementById('ugc-dlg').classList.add('on');
+  setTimeout(()=>document.getElementById('u-handle').focus(), 30);
+}
+function ugcUntil(months){
+  const base = document.getElementById('u-post').value || document.getElementById('u-date').value || today();
+  const d = parseDate(base); d.setMonth(d.getMonth() + months); document.getElementById('u-until').value = ymd(d);
+}
+function closeUgcDlg(){ document.getElementById('ugc-overlay').classList.remove('on'); document.getElementById('ugc-dlg').classList.remove('on'); ugcRowEditing = null; }
+async function ugcSaveRow(row, quiet){
+  const g = id => document.getElementById(id).value.trim();
+  if(!row){
+    if(!g('u-handle')){ const m = document.getElementById('ugc-dlg-msg'); m.textContent = '계정을 입력해 주세요.'; m.className = 'msg err'; return; }
+    row = { id: ugcRowEditing || '', handle:g('u-handle'), date:g('u-date'), stay:g('u-stay'), region:g('u-region'), channel:g('u-channel'), status:g('u-status'), owner:g('u-owner'), postDate:g('u-post'), until:g('u-until'), link:g('u-link'), memo:document.getElementById('u-memo').value.trim() };
+  }
+  const btn = document.getElementById('ugc-save'); if(!quiet){ btn.disabled = true; btn.textContent = '저장 중…'; }
+  try{
+    const j = await ugcApi('ugcSave', { row });
+    const k = UGC.rows.findIndex(x=>x.id===j.row.id);
+    if(k>=0) UGC.rows[k] = j.row; else UGC.rows.push(j.row);
+    if(!quiet){ closeUgcDlg(); toast(`${j.row.handle} 저장했어요.`); }
+    renderUgcList();
+  }catch(e){ toast('저장하지 못했어요: ' + e.message, 5000); if(quiet) renderUgcList(); }
+  if(!quiet){ btn.disabled = false; btn.textContent = '저장'; }
+}
+async function ugcDelete(){
+  const r = UGC.rows.find(x=>x.id===ugcRowEditing); if(!r) return;
+  if(!confirm(`${r.handle} 기록을 삭제할까요?`)) return;
+  try{ await ugcApi('ugcDelete', { id:r.id }); UGC.rows = UGC.rows.filter(x=>x.id!==r.id); closeUgcDlg(); renderUgcList(); toast('삭제했어요.'); }
+  catch(e){ toast('삭제하지 못했어요: ' + e.message, 5000); }
+}
+// 접근 권한
+function openAccessDlg(){ renderAccess(); document.getElementById('acc-overlay').classList.add('on'); document.getElementById('acc-dlg').classList.add('on'); }
+function closeAccessDlg(){ document.getElementById('acc-overlay').classList.remove('on'); document.getElementById('acc-dlg').classList.remove('on'); }
+function renderAccess(){
+  const list = UGC.access.length ? UGC.access : MEMBERS.map(m=>({ name:m, guide: GUIDE_MEMBERS.some(g=>normName(g)===normName(m)) }));
+  document.getElementById('acc-body').innerHTML = `
+    <div class="acc-list">${list.map(a=>`<label class="acc-row"><span class="av" style="background:${ownerColor(a.name)}">${esc(a.name.length>=3?a.name.slice(1,2):a.name.slice(0,1))}</span><span class="nm">${esc(a.name)}${normName(a.name)===normName(me)?' <small>나</small>':''}</span>
+      <span class="sw"><input type="checkbox" ${a.guide?'checked':''} onchange="setGuideAccess('${esc(a.name)}', this.checked, this)"><i></i></span></label>`).join('')}</div>
+    <div class="acc-add"><b>새 팀원 추가</b><p>설정 탭 팀원 목록에 추가돼서 허브 수정 권한도 함께 생겨요.</p>
+      <div class="row"><input id="acc-name" placeholder="이름 (허브에서 고를 이름 그대로)"><label class="ck"><input type="checkbox" id="acc-guide" checked> 가이드 권한도 주기</label><button class="btn primary sm" onclick="addMember()">추가</button></div></div>
+    <p class="acc-note">권한은 시트 ‘설정’ 탭 C열(가이드 ✓)에 저장돼요. 허브는 이름 선택 방식이라 완벽한 보안 장치는 아니니, 민감한 개인정보는 남기지 않는 걸 권해요.</p>`;
+}
+async function setGuideAccess(name, on, el){
+  try{
+    const j = await ugcApi('memberGuide', { name, on });
+    UGC.access = j.access; GUIDE_MEMBERS = j.access.filter(a=>a.guide).map(a=>a.name);
+    toast(`${name} 님 가이드 권한을 ${on?'켰어요':'껐어요'}.`);
+    updateRole(); if(document.getElementById('acc-dlg').classList.contains('on')) renderAccess();
+  }catch(e){ el.checked = !on; toast(e.message, 5000); }
+}
+async function addMember(){
+  const name = document.getElementById('acc-name').value.trim(), guide = document.getElementById('acc-guide').checked;
+  if(!name){ toast('이름을 입력해 주세요.'); return; }
+  if(MEMBERS.some(m=>normName(m)===normName(name)) && !guide){ toast('이미 등록된 팀원이에요.'); return; }
+  try{
+    const j = await ugcApi('memberAdd', { name, guide });
+    UGC.access = j.access; GUIDE_MEMBERS = j.access.filter(a=>a.guide).map(a=>a.name);
+    if(!MEMBERS.some(m=>normName(m)===normName(name))) MEMBERS.push(name);
+    toast(`${name} 님을 추가했어요.`); renderAccess();
+  }catch(e){ toast('추가하지 못했어요: ' + e.message, 5000); }
+}
+// 필터·인라인 입력 (위임)
+document.addEventListener('input', e=>{
+  const t = e.target;
+  if(t.id==='ugc-q'){ ugcF.q = t.value; renderUgcList(); }
+  else if(t.dataset && t.dataset.fill){ ugcFill[t.dataset.fill] = t.value; document.querySelectorAll('.dm-body').forEach((el,i)=>{ const d = ugcGuide(ugcTab)[i]; if(d) el.innerHTML = ugcFillText(esc(d.body)); }); }
+  else if(t.dataset && t.dataset.gi !== undefined && ugcDraft[+t.dataset.gi]){ ugcDraft[+t.dataset.gi][t.dataset.gk] = t.value; }
+});
+document.addEventListener('change', e=>{
+  const t = e.target, map = { 'ugc-basis':'basis', 'ugc-period':'period', 'ugc-from':'from', 'ugc-to':'to', 'ugc-ch':'channel', 'ugc-owner':'owner', 'ugc-region':'region' };
+  if(map[t.id]){
+    ugcF[map[t.id]] = t.value;
+    if(t.id==='ugc-period'){ document.querySelector('.ugc-filters .custom').classList.toggle('hidden', t.value!=='custom'); }
+    renderUgcList();
+  } else if(t.classList.contains('st-sel')){
+    const r = UGC.rows.find(x=>x.id===t.dataset.id); if(!r) return;
+    const row = { ...r, status: t.value };
+    if(t.value==='게시 완료' && !row.postDate) row.postDate = today();
+    Object.assign(r, row); renderUgcList();
+    ugcSaveRow(row, true).then(()=>toast(`${r.handle} → ${t.value}`));
+  }
+});
+document.addEventListener('click', e=>{
+  const b = e.target.closest && e.target.closest('#ugc-chips button'); if(!b) return;
+  ugcF.status = b.dataset.st; renderUgcList();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Escape') return;
+  if(document.getElementById('ugc-dlg').classList.contains('on')){ closeUgcDlg(); e.stopPropagation(); }
+  else if(document.getElementById('acc-dlg').classList.contains('on')){ closeAccessDlg(); e.stopPropagation(); }
+}, true);
 
 // ── 메모 템플릿 ──
 // '메모템플릿' 탭에 저장. 팀원 누구나 만들고 고칠 수 있음
